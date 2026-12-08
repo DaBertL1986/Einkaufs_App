@@ -1,0 +1,3267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Einkauf &amp; Rezepte</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f4f5f7;
+      color: #1f2328;
+      line-height: 1.45;
+      padding-bottom: 90px;
+    }
+
+    .app-header {
+      background: #1f2937;
+      color: #ffffff;
+      padding: 20px 16px 14px;
+      text-align: center;
+    }
+
+    .app-header h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .category-nav {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: #374151;
+      color: #f9fafb;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid #4b5563;
+    }
+
+    .nav-btn:hover {
+      background: #4b5563;
+    }
+
+    .nav-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .row-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .row-form > input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .servings-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .servings-row label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .servings-input {
+      width: 84px !important;
+      padding: 8px 10px !important;
+    }
+
+    .stack-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .recipe-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #1f2328;
+    }
+
+    button.secondary:hover {
+      background: #d1d5db;
+    }
+
+    button.danger {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    button.danger:hover {
+      background: #b91c1c;
+    }
+
+    .category-voice-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tool-btn {
+      background: #e5e7eb;
+      color: #1f2328;
+      padding: 10px 12px;
+      font-size: 1rem;
+    }
+
+    .tool-btn:hover {
+      background: #d1d5db;
+    }
+
+    .tool-btn.listening {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .voice-status {
+      color: #475569;
+      font-size: 0.85rem;
+      margin: 6px 0 0;
+      min-height: 1.2em;
+    }
+
+    .alternative-picker-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      display: grid;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .camera-panel {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      display: grid;
+      gap: 10px;
+    }
+
+    .camera-live-box {
+      display: grid;
+      gap: 8px;
+    }
+
+    .camera-video {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #0f172a;
+    }
+
+    .camera-preview-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .camera-preview-img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .camera-confirm-box {
+      flex: 1;
+      min-width: 200px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .search-result-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .cookable-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .cookable-card {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+      font-size: 0.9rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .item-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .item-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .item-allergy-alert {
+      font-size: 0.82rem;
+      color: #991b1b;
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .item-online-meta {
+      font-size: 0.8rem;
+      color: #334155;
+    }
+
+    .kcal-badge {
+      font-size: 0.82rem;
+      color: #334155;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .kcal-summary {
+      margin: 6px 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .status-line {
+      margin: 6px 0;
+      font-size: 0.9rem;
+      color: #1e293b;
+    }
+
+    .recipe-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .recipe-header-row h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .prep-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .prep-box ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .tag button {
+      background: transparent;
+      color: #92400e;
+      padding: 0 2px;
+      font-size: 0.9rem;
+    }
+
+    .recipe-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .recipe-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .warning-box {
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .recipe-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-float-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      border-radius: 999px;
+      padding: 12px 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      z-index: 20;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .modal-card h3,
+    .modal-card h4 {
+      margin: 0;
+    }
+
+    .muted {
+      color: #64748b;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 8px 0;
+      width: 100%;
+    }
+
+    .admin-unlock {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .feedback-entry {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-entry p {
+      margin: 6px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Einkauf &amp; Rezepte</h1>
+    <p class="subtitle">Online-Suche für Allergene, Kalorien &amp; Rezepte auf Deutsch – bei fehlendem Netz automatisches Nachholen</p>
+    <nav class="category-nav" aria-label="Kategorien">
+      <button type="button" id="nav-shopping" class="nav-btn active" onclick="switchCategoryPage('shopping')">
+        Einkaufsliste
+      </button>
+      <button type="button" id="nav-allergies" class="nav-btn" onclick="switchCategoryPage('allergies')">
+        Allergien
+      </button>
+      <button type="button" id="nav-recipes" class="nav-btn" onclick="switchCategoryPage('recipes')">
+        Rezepte
+      </button>
+      <button type="button" id="nav-cookable" class="nav-btn" onclick="switchCategoryPage('cookable')">
+        Was kochen?
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Seite 1: Einkaufsliste -->
+    <section id="page-shopping" class="card category-page">
+      <h2>Einkaufsliste</h2>
+      <form id="shopping-form" class="row-form">
+        <input
+          type="text"
+          id="shopping-input"
+          placeholder="z. B. Milch, Semmeln, Erdbeeren, Brot..."
+          required
+        />
+        <button
+          type="button"
+          id="shopping-mic-btn"
+          class="tool-btn"
+          onclick="toggleFieldVoiceInput('shopping')"
+          title="Spracheingabe für Einkaufsliste"
+          aria-label="Spracheingabe für Einkaufsliste"
+        >
+          🎤
+        </button>
+        <button
+          type="button"
+          class="tool-btn"
+          onclick="triggerCameraForContext('shopping')"
+          title="Direkt mit Kamera fotografieren"
+          aria-label="Direkt mit Kamera fotografieren"
+        >
+          📷
+        </button>
+        <button type="submit">Hinzufügen</button>
+      </form>
+      <div id="alternative-picker-box" class="alternative-picker-box" style="display: none;"></div>
+      <p id="shopping-voice-status" class="voice-status"></p>
+      <ul id="shopping-list" class="item-list"></ul>
+    </section>
+
+    <!-- Seite 2: Allergien & Unverträglichkeiten -->
+    <section id="page-allergies" class="card category-page" style="display: none;">
+      <h2>Meine Allergien &amp; Unverträglichkeiten</h2>
+      <form id="allergy-form" class="row-form">
+        <input
+          type="text"
+          id="allergy-input"
+          placeholder="z. B. Laktose, Fruktose, Gluten, Histamin..."
+          required
+        />
+        <button
+          type="button"
+          id="allergy-mic-btn"
+          class="tool-btn"
+          onclick="toggleFieldVoiceInput('allergy')"
+          title="Allergie per Sprache eingeben"
+          aria-label="Allergie per Sprache eingeben"
+        >
+          🎤
+        </button>
+        <button
+          type="button"
+          class="tool-btn"
+          onclick="triggerCameraForContext('allergy')"
+          title="Produkt direkt mit Kamera fotografieren &amp; prüfen"
+          aria-label="Produkt direkt mit Kamera fotografieren &amp; prüfen"
+        >
+          📷
+        </button>
+        <button type="submit">Merken</button>
+      </form>
+      <p id="allergy-voice-status" class="voice-status"></p>
+      <div id="allergy-tags" class="tag-list"></div>
+    </section>
+
+    <!-- Seite 3: Rezepte -->
+    <section id="page-recipes" class="card category-page" style="display: none;">
+      <h2>Rezepte</h2>
+      <form id="recipe-form" class="stack-form">
+        <div class="row-form">
+          <input
+            type="text"
+            id="recipe-title"
+            placeholder="Name des Gerichts (z. B. Spaghetti Carbonara, Spaghetti Bolognese)"
+            required
+          />
+          <button
+            type="button"
+            id="recipe-mic-btn"
+            class="tool-btn"
+            onclick="toggleFieldVoiceInput('recipe')"
+            title="Gericht per Sprache eingeben"
+            aria-label="Gericht per Sprache eingeben"
+          >
+            🎤
+          </button>
+          <button type="submit">Rezept speichern</button>
+        </div>
+      </form>
+      <p id="recipe-auto-status" class="voice-status"></p>
+      <div id="recipe-list" class="recipe-list"></div>
+    </section>
+
+    <!-- Seite 4: Was kann ich mit den Produkten kochen? -->
+    <section id="page-cookable" class="card category-page" style="display: none;">
+      <h2>Was kann ich mit den Produkten kochen?</h2>
+      <form id="cookable-form" class="row-form" onsubmit="handleCookableSubmit(event)">
+        <input
+          type="text"
+          id="cookable-input"
+          placeholder="Vorhandene Zutaten eingeben (z. B. Rinderfaschiertes, Mehl, Butter, Wurst)"
+        />
+        <button
+          type="button"
+          id="cookable-mic-btn"
+          class="tool-btn"
+          onclick="toggleFieldVoiceInput('cookable')"
+          title="Vorhandene Zutaten per Sprache eingeben"
+          aria-label="Vorhandene Zutaten per Sprache eingeben"
+        >
+          🎤
+        </button>
+        <button
+          type="button"
+          class="tool-btn"
+          onclick="triggerCameraForContext('cookable')"
+          title="Vorhandene Zutaten direkt mit Kamera fotografieren"
+          aria-label="Vorhandene Zutaten direkt mit Kamera fotografieren"
+        >
+          📷
+        </button>
+        <button type="submit">Suchen</button>
+      </form>
+      <p id="cookable-voice-status" class="voice-status"></p>
+      <div id="cookable-results" class="cookable-list"></div>
+    </section>
+
+    <!-- Gemeinsames Live-Kamera- & Bestätigungsfeld -->
+    <section id="camera-panel" class="camera-panel" style="display: none;">
+      <div id="camera-live-box" class="camera-live-box" style="display: none;">
+        <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+        <div class="recipe-btn-row">
+          <button type="button" onclick="capturePhotoFromLiveStream()">Foto aufnehmen</button>
+          <button type="button" class="secondary" onclick="triggerFallbackFileCamera()">Datei-/Kamera-Dialog</button>
+          <button type="button" class="secondary" onclick="closeCameraPanel()">Abbrechen</button>
+        </div>
+      </div>
+
+      <p id="camera-permission-status" class="voice-status"></p>
+
+      <div id="camera-captured-box" class="camera-preview-row" style="display: none;">
+        <img id="camera-preview-img" class="camera-preview-img" alt="Aufgenommenes Foto" />
+        <div class="camera-confirm-box">
+          <label for="camera-confirm-term"><strong id="camera-context-label">Foto bestätigen &amp; suchen:</strong></label>
+          <input
+            type="text"
+            id="camera-confirm-term"
+            placeholder="Erkannten Begriff prüfen/anpassen..."
+          />
+          <div class="recipe-btn-row">
+            <button type="button" onclick="confirmAndSearchCameraPhoto()">Bestätigen &amp; suchen</button>
+            <button type="button" class="secondary" onclick="retakeCameraPhoto()">Neues Foto</button>
+            <button type="button" class="secondary" onclick="closeCameraPanel()">Abbrechen</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="camera-search-result" class="search-result-box" style="display: none;"></div>
+    </section>
+
+    <input
+      type="file"
+      id="camera-file-input"
+      accept="image/*"
+      capture="environment"
+      style="display: none;"
+      onchange="handleCameraPhotoSelected(event)"
+    />
+  </main>
+
+  <!-- Schwebender Feedback-Knopf -->
+  <button type="button" class="feedback-float-btn" onclick="openFeedbackModal()">
+    Feedback
+  </button>
+
+  <!-- Feedback-Fenster + Admin-Bereich -->
+  <div id="feedback-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+      <h3>Feedback &amp; Wünsche</h3>
+      <p class="muted">Was fehlt dir oder was soll verbessert werden?</p>
+
+      <label for="fb-category">Bereich</label>
+      <div class="category-voice-row">
+        <select id="fb-category">
+          <option value="Fehlende Allergie / Intoleranz">Fehlende Allergie / Intoleranz</option>
+          <option value="Fehlende Zutat / Rezept-Wunsch">Fehlende Zutat / Rezept-Wunsch</option>
+          <option value="Neues Feature">Neues Feature gewünscht</option>
+          <option value="Fehler / Bug">Fehler melden</option>
+        </select>
+        <button
+          type="button"
+          id="category-mic-btn"
+          class="tool-btn"
+          onclick="toggleCategoryVoiceInput()"
+          title="Kategorie per Sprache wählen"
+          aria-label="Kategorie per Sprache wählen"
+        >
+          🎤
+        </button>
+      </div>
+      <p id="category-voice-status" class="voice-status"></p>
+
+      <label for="fb-text">Nachricht</label>
+      <textarea
+        id="fb-text"
+        rows="4"
+        placeholder="Schreibe hier kurz deinen Hinweis..."
+      ></textarea>
+
+      <div class="modal-actions">
+        <button type="button" onclick="saveFeedbackEntry()">Feedback speichern</button>
+        <button type="button" class="secondary" onclick="closeFeedbackModal()">Schließen</button>
+      </div>
+
+      <hr class="divider" />
+
+      <div>
+        <button type="button" class="secondary" onclick="toggleAdminCodeBox()">Admin</button>
+      </div>
+
+      <div id="admin-code-box" class="admin-unlock" style="display: none;">
+        <input
+          type="password"
+          id="admin-code-input"
+          placeholder="Admin-Code eingeben"
+          onkeydown="if (event.key === 'Enter') unlockAdminFeedback();"
+        />
+        <button type="button" class="secondary" onclick="unlockAdminFeedback()">Bestätigen</button>
+      </div>
+
+      <div id="admin-feedback-panel" style="display: none;">
+        <h4>Gespeichertes Feedback</h4>
+        <div id="admin-feedback-list"></div>
+        <div class="modal-actions">
+          <button type="button" class="secondary" onclick="copyFeedbackJson()">JSON kopieren</button>
+          <button type="button" class="danger" onclick="clearAllFeedback()">Alles löschen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      shopping: 'app_shopping_v1',
+      allergies: 'app_allergies_v1',
+      recipes: 'app_recipes_v1',
+      feedback: 'app_feedback_v1',
+      onlineProductCache: 'app_online_product_cache_v1',
+      onlineRecipeCache: 'app_online_recipe_cache_v1',
+      preferredAlternatives: 'app_preferred_alternatives_v1',
+      activePage: 'app_active_page_v1'
+    };
+
+    const ADMIN_CODE = '1005';
+    const DEFAULT_SERVINGS = 2;
+
+    const VOICE_WORD_CORRECTIONS = {
+      'mail': 'Mehl',
+      'mehl': 'Mehl',
+      'satz': 'Salz',
+      'salz': 'Salz',
+      'braut': 'Brot',
+      'boot': 'Brot',
+      'brot': 'Brot',
+      'roggenbrot': 'Roggenbrot',
+      'pumpernickel': 'Pumpernickel',
+      'spagetti': 'Spaghetti',
+      'spageti': 'Spaghetti',
+      'spagethi': 'Spaghetti',
+      'spaghetti': 'Spaghetti',
+      'spagetti carbonara': 'Spaghetti Carbonara',
+      'spaghetti carbonara': 'Spaghetti Carbonara',
+      'spagetti bolognese': 'Spaghetti Bolognese',
+      'spageti bolognese': 'Spaghetti Bolognese',
+      'spaghetti bolognese': 'Spaghetti Bolognese',
+      'wurstfleckerl': 'Wurstfleckerl',
+      'wurst fleckerl': 'Wurstfleckerl',
+      'grenadiermarsch': 'Grenadiermarsch',
+      'grenadier marsch': 'Grenadiermarsch',
+      'palatschinken': 'Palatschinken',
+      'vanillekipferl': 'Vanillekipferl'
+    };
+
+    const EN_TO_DE_ALLERGEN_MAP = {
+      'milk': 'Milch',
+      'lactose': 'Laktose',
+      'soybeans': 'Soja',
+      'soy': 'Soja',
+      'gluten': 'Gluten',
+      'wheat': 'Weizen',
+      'eggs': 'Eier',
+      'egg': 'Eier',
+      'nuts': 'Nüsse',
+      'tree nuts': 'Schalenfrüchte / Nüsse',
+      'peanuts': 'Erdnüsse',
+      'fish': 'Fisch',
+      'crustaceans': 'Krebstiere',
+      'molluscs': 'Weichtiere',
+      'celery': 'Sellerie',
+      'mustard': 'Senf',
+      'sesame seeds': 'Sesam',
+      'sesame': 'Sesam',
+      'sulphur dioxide and sulphites': 'Sulfite',
+      'lupin': 'Lupinen'
+    };
+
+    const FRUIT_INTOLERANCE_ITEMS = {
+      'apfel': ['Fruktose', 'Histamin'],
+      'äpfel': ['Fruktose', 'Histamin'],
+      'birne': ['Fruktose'],
+      'birnen': ['Fruktose'],
+      'erdbeere': ['Fruktose', 'Histamin'],
+      'erdbeeren': ['Fruktose', 'Histamin'],
+      'himbeere': ['Fruktose', 'Histamin'],
+      'himbeeren': ['Fruktose', 'Histamin'],
+      'zitrone': ['Fruktose', 'Histamin'],
+      'zitronen': ['Fruktose', 'Histamin'],
+      'orange': ['Fruktose', 'Histamin'],
+      'orangen': ['Fruktose', 'Histamin'],
+      'banane': ['Fruktose', 'Histamin'],
+      'bananen': ['Fruktose', 'Histamin'],
+      'kirsche': ['Fruktose', 'Histamin'],
+      'kirschen': ['Fruktose', 'Histamin'],
+      'traube': ['Fruktose'],
+      'trauben': ['Fruktose'],
+      'weintraube': ['Fruktose'],
+      'weintrauben': ['Fruktose'],
+      'mango': ['Fruktose', 'Histamin'],
+      'ananas': ['Fruktose', 'Histamin'],
+      'pfirsich': ['Fruktose'],
+      'pfirsiche': ['Fruktose'],
+      'pflaume': ['Fruktose', 'Histamin'],
+      'pflaumen': ['Fruktose', 'Histamin'],
+      'zwetschke': ['Fruktose', 'Histamin'],
+      'zwetschken': ['Fruktose', 'Histamin'],
+      'kiwi': ['Fruktose', 'Histamin'],
+      'melone': ['Fruktose', 'Histamin'],
+      'wassermelone': ['Fruktose', 'Histamin'],
+      'brombeere': ['Fruktose', 'Histamin'],
+      'brombeeren': ['Fruktose', 'Histamin'],
+      'heidelbeere': ['Fruktose'],
+      'heidelbeeren': ['Fruktose'],
+      'blaubeere': ['Fruktose'],
+      'blaubeeren': ['Fruktose']
+    };
+
+    const EN_TO_DE_INGREDIENT_MAP = {
+      'onion': 'Zwiebel',
+      'onions': 'Zwiebeln',
+      'spring onion': 'Frühlingszwiebel',
+      'spring onions': 'Frühlingszwiebeln',
+      'garlic': 'Knoblauch',
+      'olive oil': 'Olivenöl',
+      'oil': 'Öl',
+      'vegetable oil': 'Pflanzenöl',
+      'sunflower oil': 'Sonnenblumenöl',
+      'butter': 'Butter',
+      'milk': 'Milch',
+      'whole milk': 'Vollmilch',
+      'cream': 'Sahne',
+      'heavy cream': 'Schlagobers',
+      'sour cream': 'Sauerrahm',
+      'cheese': 'Käse',
+      'parmesan': 'Parmesan',
+      'parmesan cheese': 'Parmesan',
+      'egg': 'Ei',
+      'eggs': 'Eier',
+      'flour': 'Mehl',
+      'plain flour': 'Mehl',
+      'all-purpose flour': 'Mehl',
+      'salt': 'Salz',
+      'pepper': 'Pfeffer',
+      'black pepper': 'Schwarzer Pfeffer',
+      'oregano': 'Oregano',
+      'dried oregano': 'Oregano',
+      'basil': 'Basilikum',
+      'parsley': 'Petersilie',
+      'thyme': 'Thymian',
+      'rosemary': 'Rosmarin',
+      'tomato': 'Tomate',
+      'tomatoes': 'Tomaten',
+      'tomato puree': 'Tomatenmark',
+      'tomato paste': 'Tomatenmark',
+      'chopped tomatoes': 'Gehackte Tomaten',
+      'passata': 'Passierte Tomaten',
+      'beef': 'Rindfleisch',
+      'minced beef': 'Rinderfaschiertes',
+      'lean minced beef': 'Rinderfaschiertes',
+      'ground beef': 'Rinderfaschiertes',
+      'beef stock': 'Rindsuppe',
+      'hot beef stock': 'Heiße Rindsuppe',
+      'chicken': 'Hähnchen',
+      'chicken breast': 'Hähnchenbrust',
+      'pork': 'Schweinefleisch',
+      'bacon': 'Speck',
+      'pancetta': 'Pancetta',
+      'ham': 'Schinken',
+      'sausage': 'Wurst',
+      'mushroom': 'Pilz',
+      'mushrooms': 'Pilze',
+      'potato': 'Kartoffel',
+      'potatoes': 'Kartoffeln',
+      'carrot': 'Karotte',
+      'carrots': 'Karotten',
+      'celery': 'Sellerie',
+      'pasta': 'Nudeln',
+      'spaghetti': 'Spaghetti',
+      'penne': 'Penne',
+      'rice': 'Reis',
+      'bread': 'Brot',
+      'sugar': 'Zucker',
+      'honey': 'Honig',
+      'lemon': 'Zitrone',
+      'lemon juice': 'Zitronensaft',
+      'water': 'Wasser',
+      'wine': 'Wein',
+      'red wine': 'Rotwein',
+      'white wine': 'Weißwein',
+      'worcestershire sauce': 'Worcestersauce',
+      'soy sauce': 'Sojasauce',
+      'bay leaf': 'Lorbeerblatt',
+      'bay leaves': 'Lorbeerblätter',
+      'nutmeg': 'Muskatnuss',
+      'cinnamon': 'Zimt',
+      'oats': 'Haferflocken',
+      'rolled oats': 'Haferflocken',
+      'banana': 'Banane',
+      'bananas': 'Bananen',
+      'apple': 'Apfel',
+      'apples': 'Äpfel',
+      'strawberry': 'Erdbeere',
+      'strawberries': 'Erdbeeren',
+      'orange': 'Orange',
+      'oranges': 'Orangen',
+      'pear': 'Birne',
+      'pears': 'Birnen',
+      'nuts': 'Nüsse',
+      'walnuts': 'Walnüsse',
+      'almonds': 'Mandeln',
+      'hazelnuts': 'Haselnüsse',
+      'chocolate': 'Schokolade'
+    };
+
+    /* Wählbare Alternativen pro Kategorie & Allergie – Roggenbrot/Pumpernickel werden nicht zwangsweise überschrieben */
+    const ALTERNATIVE_OPTIONS_BY_ALLERGY = {
+      'gluten': {
+        'brot': ['Glutenfreies Brot', 'Dinkelbrot', 'Roggenbrot', 'Pumpernickel'],
+        'semmeln': ['Glutenfreie Semmeln', 'Dinkelsemmeln'],
+        'semmel': ['Glutenfreie Semmel', 'Dinkelsemmel'],
+        'mehl': ['Glutenfreies Mehl', 'Dinkelmehl', 'Reismehl'],
+        'nudeln': ['Glutenfreie Nudeln', 'Linsennudeln', 'Maisnudeln'],
+        'pasta': ['Glutenfreie Pasta', 'Linsenpasta'],
+        'spaghetti': ['Glutenfreie Spaghetti', 'Mais-Spaghetti']
+      },
+      'laktose': {
+        'milch': ['Laktosefreie Milch', 'Haferdrink', 'Mandeldrink', 'Reisdrink'],
+        'vollmilch': ['Laktosefreie Milch', 'Haferdrink', 'Mandeldrink'],
+        'butter': ['Laktosefreie Butter', 'Pflanzliche Margarine'],
+        'käse': ['Laktosefreier Käse', 'Pflanzlicher Käseersatz'],
+        'parmesan': ['Laktosefreier Hartkäse'],
+        'topfen': ['Laktosefreier Topfen', 'Soja-Quarkalternative'],
+        'joghurt': ['Laktosefreies Joghurt', 'Kokosjoghurt', 'Haferjoghurt'],
+        'rahm': ['Laktosefreier Rahm', 'Hafercuisine'],
+        'sauerrahm': ['Laktosefreier Sauerrahm'],
+        'sahne': ['Laktosefreie Sahne', 'Hafer-Schlagalternative'],
+        'schlagobers': ['Laktosefreies Schlagobers', 'Hafer-Schlagalternative']
+      },
+      'nüsse': {
+        'nüsse': ['Kerne (Sonnenblumen-/Kürbiskerne)', 'Samen'],
+        'haselnüsse': ['Kerne (Sonnenblumen-/Kürbiskerne)'],
+        'walnüsse': ['Kerne (Sonnenblumen-/Kürbiskerne)'],
+        'mandeln': ['Haferflocken', 'Sonnenblumenkerne']
+      }
+    };
+
+    const ALLERGY_FREE_REPLACEMENTS = {
+      'laktose': {
+        'laktose': 'Laktosefreie Milch',
+        'milch': 'Laktosefreie Milch',
+        'vollmilch': 'Laktosefreie Milch',
+        'butter': 'Laktosefreie Butter',
+        'käse': 'Laktosefreier Käse',
+        'parmesan': 'Laktosefreier Hartkäse',
+        'topfen': 'Laktosefreier Topfen',
+        'quark': 'Laktosefreier Topfen',
+        'joghurt': 'Laktosefreies Joghurt',
+        'rahm': 'Laktosefreier Rahm',
+        'sauerrahm': 'Laktosefreier Sauerrahm',
+        'sahne': 'Laktosefreie Sahne',
+        'schlagobers': 'Laktosefreies Schlagobers'
+      },
+      'gluten': {
+        'gluten': 'Glutenfreies Mehl',
+        'mehl': 'Glutenfreies Mehl',
+        'weizenmehl': 'Glutenfreies Mehl',
+        'semmeln': 'Glutenfreie Semmeln',
+        'semmel': 'Glutenfreie Semmel',
+        'nudeln': 'Glutenfreie Nudeln',
+        'pasta': 'Glutenfreie Pasta',
+        'fleckerl': 'Glutenfreie Fleckerl',
+        'semmelbrösel': 'Glutenfreie Semmelbrösel',
+        'spaghetti': 'Glutenfreie Spaghetti',
+        'penne': 'Glutenfreie Penne',
+        'haferflocken': 'Glutenfreie Haferflocken'
+      },
+      'nüsse': {
+        'nüsse': 'Nussfreie Alternative',
+        'haselnuss': 'Nussfreie Alternative',
+        'haselnüsse': 'Nussfreie Alternative',
+        'walnuss': 'Nussfreie Alternative',
+        'walnüsse': 'Nussfreie Alternative',
+        'mandel': 'Nussfreie Alternative',
+        'mandeln': 'Nussfreie Alternative'
+      }
+    };
+
+    const REVERSE_ALLERGY_REPLACEMENTS = {
+      'laktose': {
+        'laktosefreie milch': 'Milch',
+        'laktosefreie butter': 'Butter',
+        'laktosefreier käse': 'Käse',
+        'laktosefreier hartkäse': 'Parmesan',
+        'laktosefreier topfen': 'Topfen',
+        'laktosefreies joghurt': 'Joghurt',
+        'laktosefreier rahm': 'Rahm',
+        'laktosefreier sauerrahm': 'Sauerrahm',
+        'laktosefreie sahne': 'Sahne',
+        'laktosefreies schlagobers': 'Schlagobers'
+      },
+      'gluten': {
+        'glutenfreies mehl': 'Mehl',
+        'glutenfreies brot': 'Brot',
+        'glutenfreie semmeln': 'Semmeln',
+        'glutenfreie semmel': 'Semmel',
+        'glutenfreie nudeln': 'Nudeln',
+        'glutenfreies pasta': 'Pasta',
+        'glutenfreie fleckerl': 'Fleckerl',
+        'glutenfreie semmelbrösel': 'Semmelbrösel',
+        'glutenfreie spaghetti': 'Spaghetti',
+        'glutenfreie penne': 'Penne',
+        'glutenfreie haferflocken': 'Haferflocken'
+      },
+      'nüsse': {
+        'nussfreie alternative': 'Nüsse'
+      }
+    };
+
+    const BASE_INGREDIENT_AMOUNTS_PER_2 = {
+      'spaghetti': { amount: 200, unit: 'g' },
+      'glutenfreie spaghetti': { amount: 200, unit: 'g' },
+      'nudeln': { amount: 200, unit: 'g' },
+      'glutenfreie nudeln': { amount: 200, unit: 'g' },
+      'speck': { amount: 100, unit: 'g' },
+      'eier': { amount: 2, unit: 'Stk.' },
+      'parmesan': { amount: 50, unit: 'g' },
+      'laktosefreier hartkäse': { amount: 50, unit: 'g' },
+      'rinderfaschiertes': { amount: 250, unit: 'g' },
+      'passierte tomaten': { amount: 250, unit: 'g' },
+      'gehackte tomaten': { amount: 250, unit: 'g' },
+      'tomaten': { amount: 200, unit: 'g' },
+      'tomatenmark': { amount: 20, unit: 'g' },
+      'zwiebeln': { amount: 1, unit: 'Stk.' },
+      'zwiebel': { amount: 1, unit: 'Stk.' },
+      'knoblauch': { amount: 1, unit: 'Zehe' },
+      'olivenöl': { amount: 20, unit: 'ml' },
+      'öl': { amount: 20, unit: 'ml' },
+      'butter': { amount: 30, unit: 'g' },
+      'laktosefreie butter': { amount: 30, unit: 'g' },
+      'milch': { amount: 200, unit: 'ml' },
+      'laktosefreie milch': { amount: 200, unit: 'ml' },
+      'mehl': { amount: 150, unit: 'g' },
+      'glutenfreies mehl': { amount: 150, unit: 'g' },
+      'kartoffeln': { amount: 400, unit: 'g' },
+      'pilze': { amount: 150, unit: 'g' },
+      'rindsuppe': { amount: 200, unit: 'ml' },
+      'heiße rindsuppe': { amount: 200, unit: 'ml' },
+      'salz': { amount: 1, unit: 'Prise' },
+      'pfeffer': { amount: 1, unit: 'Prise' },
+      'schwarzer pfeffer': { amount: 1, unit: 'Prise' },
+      'oregano': { amount: 1, unit: 'TL' }
+    };
+
+    const CATEGORY_PAGES = ['shopping', 'allergies', 'recipes', 'cookable'];
+
+    let state = {
+      shopping: loadData(STORAGE_KEYS.shopping, []),
+      allergies: loadData(STORAGE_KEYS.allergies, []),
+      recipes: loadData(STORAGE_KEYS.recipes, []),
+      feedback: loadData(STORAGE_KEYS.feedback, []),
+      productCache: loadData(STORAGE_KEYS.onlineProductCache, {}),
+      recipeCache: loadData(STORAGE_KEYS.onlineRecipeCache, {}),
+      preferredAlternatives: loadData(STORAGE_KEYS.preferredAlternatives, {})
+    };
+
+    const expandedRecipeSteps = new Set();
+    let isSyncingOnlineData = false;
+    let pendingAlternativeContext = null;
+
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveData(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function translateAllergenToGerman(rawAllergen) {
+      const cleaned = String(rawAllergen || '')
+        .replace(/^[a-z]{2}:/i, '')
+        .replaceAll('-', ' ')
+        .trim()
+        .toLowerCase();
+      if (!cleaned) return '';
+      if (Object.prototype.hasOwnProperty.call(EN_TO_DE_ALLERGEN_MAP, cleaned)) {
+        return EN_TO_DE_ALLERGEN_MAP[cleaned];
+      }
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+
+    function getFruitComponentsForText(text) {
+      const lower = String(text || '').toLowerCase().trim();
+      if (!lower) return [];
+      const found = new Set();
+
+      for (const [fruitKey, comps] of Object.entries(FRUIT_INTOLERANCE_ITEMS)) {
+        const regex = new RegExp(`\\b${fruitKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+        if (lower === fruitKey || regex.test(lower)) {
+          comps.forEach((c) => found.add(c));
+        }
+      }
+
+      return Array.from(found);
+    }
+
+    function translateIngredientToGerman(rawIngredient) {
+      const cleaned = String(rawIngredient || '')
+        .replace(/\([^)]*\)/g, '')
+        .trim();
+      if (!cleaned) return '';
+
+      const lower = cleaned.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(EN_TO_DE_INGREDIENT_MAP, lower)) {
+        return EN_TO_DE_INGREDIENT_MAP[lower];
+      }
+
+      const sortedKeys = Object.keys(EN_TO_DE_INGREDIENT_MAP).sort((a, b) => b.length - a.length);
+      for (const enKey of sortedKeys) {
+        const regex = new RegExp(`\\b${enKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+        if (regex.test(lower)) {
+          return EN_TO_DE_INGREDIENT_MAP[enKey];
+        }
+      }
+
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+
+    function normalizeGermanAndAllergies(rawName) {
+      const translated = translateIngredientToGerman(rawName);
+      return adaptItemToAllergies(translated).name;
+    }
+
+    function sanitizeServings(val) {
+      const n = parseInt(val, 10);
+      if (Number.isNaN(n) || n < 1) return DEFAULT_SERVINGS;
+      return Math.min(n, 20);
+    }
+
+    function formatQuantityNumber(num) {
+      if (Math.abs(num - Math.round(num)) < 0.05) {
+        return String(Math.round(num));
+      }
+      return num.toFixed(1).replace('.', ',');
+    }
+
+    function getIngredientAmountLabel(ingName, servings = DEFAULT_SERVINGS) {
+      const safeServings = sanitizeServings(servings);
+      const lower = String(ingName || '').toLowerCase().trim();
+      const factor = safeServings / DEFAULT_SERVINGS;
+
+      for (const [key, spec] of Object.entries(BASE_INGREDIENT_AMOUNTS_PER_2)) {
+        if (lower === key || lower.includes(key)) {
+          if (spec.unit === 'Prise') {
+            const count = Math.max(1, Math.round(spec.amount * factor));
+            return `${count} ${count === 1 ? 'Prise' : 'Prisen'}`;
+          }
+          if (spec.unit === 'Zehe') {
+            const count = Math.max(1, Math.round(spec.amount * factor));
+            return `${count} ${count === 1 ? 'Zehe' : 'Zehen'}`;
+          }
+          if (spec.unit === 'Stk.') {
+            const count = Math.max(1, Math.round(spec.amount * factor));
+            return `${count} Stk.`;
+          }
+          const scaled = spec.amount * factor;
+          return `${formatQuantityNumber(scaled)} ${spec.unit}`;
+        }
+      }
+
+      return '';
+    }
+
+    function formatIngredientWithQuantity(ingName, servings = DEFAULT_SERVINGS) {
+      const qty = getIngredientAmountLabel(ingName, servings);
+      return qty ? `${qty} ${ingName}` : ingName;
+    }
+
+    /* --- Online-Suche für Produkte (Kalorien & Allergene) & Rezepte --- */
+    async function fetchWithTimeout(url, timeoutMs = 3800) {
+      if (!navigator.onLine) return null;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function normalizeSearchKey(term) {
+      return String(term || '').toLowerCase().trim();
+    }
+
+    function extractAllergensFromOpenFoodFactsProduct(prod) {
+      const result = new Set();
+
+      if (Array.isArray(prod?.allergens_tags)) {
+        prod.allergens_tags.forEach((tag) => {
+          const de = translateAllergenToGerman(tag);
+          if (de) result.add(de);
+        });
+      }
+
+      const rawAllergensText = String(prod?.allergens || '');
+      rawAllergensText
+        .split(/[,;]+/)
+        .map((s) => translateAllergenToGerman(s))
+        .filter(Boolean)
+        .forEach((a) => result.add(a));
+
+      return Array.from(result);
+    }
+
+    function extractKcalFromOpenFoodFactsProduct(prod) {
+      const nutriments = prod?.nutriments || {};
+      const candidates = [
+        nutriments['energy-kcal_100g'],
+        nutriments['energy-kcal_value'],
+        nutriments['energy-kcal']
+      ];
+      for (const c of candidates) {
+        const num = Number(c);
+        if (!Number.isNaN(num) && num >= 0 && num <= 1200) {
+          return Math.round(num);
+        }
+      }
+      return null;
+    }
+
+    async function fetchProductDataOnline(term, forceRefresh = false) {
+      const key = normalizeSearchKey(term);
+      if (!key) return null;
+
+      const cached = state.productCache[key];
+      if (cached && cached.found && !forceRefresh) {
+        return {
+          ...cached,
+          allergens: Array.isArray(cached.allergens)
+            ? cached.allergens.map((a) => translateAllergenToGerman(a))
+            : []
+        };
+      }
+
+      if (!navigator.onLine) {
+        return cached || null;
+      }
+
+      const data = await fetchWithTimeout(
+        `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(term.trim())}&search_simple=1&action=process&json=1&page_size=2&fields=product_name,product_name_de,allergens_tags,allergens,ingredients_text,ingredients_text_de,nutriments`
+      );
+      const products = Array.isArray(data?.products) ? data.products : [];
+      const prod =
+        products.find((p) => extractKcalFromOpenFoodFactsProduct(p) !== null || extractAllergensFromOpenFoodFactsProduct(p).length > 0) ||
+        products[0];
+
+      if (!prod) {
+        return cached || null;
+      }
+
+      const kcal100g = extractKcalFromOpenFoodFactsProduct(prod);
+      const allergens = extractAllergensFromOpenFoodFactsProduct(prod);
+      const ingredientsText = String(prod.ingredients_text_de || prod.ingredients_text || '').trim();
+      const onlineTitle = String(prod.product_name_de || prod.product_name || term).trim();
+
+      const entry = {
+        found: true,
+        query: term.trim(),
+        onlineTitle,
+        kcal100g,
+        allergens,
+        ingredientsText,
+        updatedAt: Date.now()
+      };
+
+      state.productCache[key] = entry;
+      saveData(STORAGE_KEYS.onlineProductCache, state.productCache);
+      return entry;
+    }
+
+    async function fetchRecipeDataOnline(dishTitle, forceRefresh = false) {
+      const key = normalizeSearchKey(dishTitle);
+      if (!key) return null;
+
+      const cached = state.recipeCache[key];
+      if (cached && cached.found && Array.isArray(cached.ingredients) && cached.ingredients.length > 0 && !forceRefresh) {
+        const normalizedCachedIngs = cached.ingredients.map((i) => normalizeGermanAndAllergies(i));
+        return { ...cached, ingredients: normalizedCachedIngs };
+      }
+
+      if (!navigator.onLine) {
+        return cached || null;
+      }
+
+      const searchTerms = [dishTitle.trim()];
+      const cleanedWords = dishTitle.trim().split(/\s+/).filter((w) => w.length > 3);
+      if (cleanedWords.length > 1) {
+        cleanedWords.forEach((word) => {
+          if (!searchTerms.includes(word)) searchTerms.push(word);
+        });
+      }
+
+      for (const term of searchTerms) {
+        const data = await fetchWithTimeout(
+          `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(term)}`
+        );
+        const meal = data?.meals?.[0];
+        if (meal) {
+          const ings = [];
+          for (let i = 1; i <= 20; i++) {
+            const rawIngName = (meal[`strIngredient${i}`] || '').trim();
+            if (rawIngName) {
+              const deIng = normalizeGermanAndAllergies(rawIngName);
+              if (!ings.some((existing) => existing.toLowerCase() === deIng.toLowerCase())) {
+                ings.push(deIng);
+              }
+            }
+          }
+          const steps = String(meal.strInstructions || '')
+            .split(/\r?\n+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+          if (ings.length > 0) {
+            const entry = {
+              found: true,
+              title: dishTitle.trim(),
+              ingredients: ings,
+              steps: steps.slice(0, 8),
+              source: 'TheMealDB',
+              updatedAt: Date.now()
+            };
+            state.recipeCache[key] = entry;
+            saveData(STORAGE_KEYS.onlineRecipeCache, state.recipeCache);
+            return entry;
+          }
+        }
+      }
+
+      return cached || null;
+    }
+
+    async function searchAndEnrichShoppingItemOnline(itemId) {
+      const item = state.shopping.find((i) => i.id === itemId);
+      if (!item) return;
+
+      if (!navigator.onLine) {
+        item.pendingOnlineLookup = true;
+        item.onlineStatusNote = 'Kein Netz – wird automatisch gesucht, sobald Verbindung da ist.';
+        saveData(STORAGE_KEYS.shopping, state.shopping);
+        renderShopping();
+        return;
+      }
+
+      item.onlineStatusNote = 'Suche Kalorien & Allergene im Netz…';
+      renderShopping();
+
+      const info = await fetchProductDataOnline(item.name, true);
+      if (info && info.found) {
+        item.onlineInfo = {
+          kcal100g: info.kcal100g,
+          allergens: info.allergens,
+          ingredientsText: info.ingredientsText,
+          onlineTitle: info.onlineTitle
+        };
+        item.pendingOnlineLookup = false;
+        item.onlineStatusNote = '';
+      } else {
+        item.pendingOnlineLookup = true;
+        item.onlineStatusNote = 'Aktuell kein Netz-Treffer – sucht automatisch weiter, sobald Verbindung da ist.';
+      }
+
+      saveData(STORAGE_KEYS.shopping, state.shopping);
+      renderShopping();
+    }
+
+    async function syncPendingOnlineData() {
+      if (!navigator.onLine || isSyncingOnlineData) return;
+      isSyncingOnlineData = true;
+
+      try {
+        let shoppingUpdated = false;
+        for (const item of state.shopping) {
+          if (item.pendingOnlineLookup || !item.onlineInfo) {
+            const info = await fetchProductDataOnline(item.name);
+            if (info && info.found) {
+              item.onlineInfo = {
+                kcal100g: info.kcal100g,
+                allergens: info.allergens,
+                ingredientsText: info.ingredientsText,
+                onlineTitle: info.onlineTitle
+              };
+              item.pendingOnlineLookup = false;
+              item.onlineStatusNote = '';
+              shoppingUpdated = true;
+            }
+          }
+        }
+        if (shoppingUpdated) {
+          saveData(STORAGE_KEYS.shopping, state.shopping);
+          renderShopping();
+        }
+
+        let recipesUpdated = false;
+        const statusEl = document.getElementById('recipe-auto-status');
+        for (const rec of state.recipes) {
+          const hasEnglishIng = Array.isArray(rec.ingredients) &&
+            rec.ingredients.some((i) => translateIngredientToGerman(i) !== i.trim());
+          const needsLookup =
+            (rec.pendingOnlineLookup && !rec.lookupAttempted) ||
+            ((!Array.isArray(rec.ingredients) || rec.ingredients.length === 0) && !rec.lookupAttempted) ||
+            hasEnglishIng;
+
+          if (needsLookup) {
+            if (statusEl) {
+              statusEl.textContent = `Netzwerkverbindung aktiv – suche „${rec.title}“ im Netz…`;
+            }
+            const onlineData = await fetchRecipeDataOnline(rec.title, hasEnglishIng);
+            rec.lookupAttempted = true;
+            recipesUpdated = true;
+            if (onlineData && onlineData.found && onlineData.ingredients.length > 0) {
+              rec.ingredients = onlineData.ingredients;
+              if ((!Array.isArray(rec.steps) || rec.steps.length === 0) && onlineData.steps.length > 0) {
+                rec.steps = onlineData.steps;
+              }
+              rec.pendingOnlineLookup = false;
+            } else if (Array.isArray(rec.ingredients) && rec.ingredients.length > 0) {
+              rec.ingredients = rec.ingredients.map((i) => normalizeGermanAndAllergies(i));
+            }
+          }
+        }
+
+        if (recipesUpdated) {
+          saveData(STORAGE_KEYS.recipes, state.recipes);
+          renderRecipes();
+          renderCookableRecipes();
+          if (statusEl) {
+            statusEl.textContent = 'Netz-Abgleich für Rezepte abgeschlossen.';
+          }
+        }
+      } finally {
+        isSyncingOnlineData = false;
+      }
+    }
+
+    window.addEventListener('online', () => {
+      state.recipes.forEach((r) => {
+        if (!Array.isArray(r.ingredients) || r.ingredients.length === 0) {
+          r.lookupAttempted = false;
+          r.pendingOnlineLookup = true;
+        }
+      });
+      syncPendingOnlineData();
+    });
+
+    /* --- Gesonderte Seiten / Kategorien-Navigation --- */
+    function switchCategoryPage(pageKey) {
+      const target = CATEGORY_PAGES.includes(pageKey) ? pageKey : 'shopping';
+      stopFieldVoiceInput('');
+      stopCategoryVoiceInput('');
+      stopLiveCameraStream();
+
+      CATEGORY_PAGES.forEach((p) => {
+        const pageEl = document.getElementById('page-' + p);
+        const navEl = document.getElementById('nav-' + p);
+        if (pageEl) pageEl.style.display = p === target ? 'block' : 'none';
+        if (navEl) navEl.classList.toggle('active', p === target);
+      });
+
+      localStorage.setItem(STORAGE_KEYS.activePage, target);
+
+      if (target === 'recipes') {
+        renderRecipes();
+        syncPendingOnlineData();
+      }
+      if (target === 'cookable') renderCookableRecipes();
+      if (target === 'shopping') {
+        renderShopping();
+        syncPendingOnlineData();
+      }
+      if (target === 'allergies') renderAllergies();
+    }
+
+    /* --- Allergene, wählbare Alternativen & Rückwandlung --- */
+    function findAlternativeChoicesForItem(rawName) {
+      const trimmed = String(rawName || '').trim();
+      const lower = trimmed.toLowerCase();
+      if (!trimmed) return null;
+
+      if (lower.includes('roggenbrot') || lower.includes('pumpernickel') || lower.includes('glutenfrei') || lower.includes('laktosefrei')) {
+        return null;
+      }
+
+      const activeAllergies = state.allergies.map((a) => a.toLowerCase().trim());
+      if (lower === 'laktose' || lower.includes('laktose')) {
+        if (!activeAllergies.includes('laktose')) activeAllergies.push('laktose');
+      }
+
+      const choices = new Set();
+      for (const allergy of activeAllergies) {
+        const allergyMap = ALTERNATIVE_OPTIONS_BY_ALLERGY[allergy];
+        if (!allergyMap) continue;
+        for (const [keyWord, optionList] of Object.entries(allergyMap)) {
+          if (lower === keyWord || lower.endsWith(' ' + keyWord) || lower.includes(keyWord)) {
+            optionList.forEach((opt) => choices.add(opt));
+          }
+        }
+      }
+
+      if (choices.size === 0) return null;
+      return {
+        originalTerm: trimmed,
+        options: Array.from(choices)
+      };
+    }
+
+    function openAlternativePicker(rawTerm, onComplete) {
+      const choiceInfo = findAlternativeChoicesForItem(rawTerm);
+      if (!choiceInfo) {
+        onComplete(rawTerm, '');
+        return;
+      }
+
+      const prefKey = normalizeSearchKey(rawTerm);
+      const savedPref = state.preferredAlternatives[prefKey];
+
+      pendingAlternativeContext = {
+        rawTerm: choiceInfo.originalTerm,
+        options: choiceInfo.options,
+        onComplete
+      };
+
+      const pickerBox = document.getElementById('alternative-picker-box');
+      const optionButtonsHtml = choiceInfo.options
+        .map((opt) => {
+          const isPref = savedPref && savedPref.toLowerCase() === opt.toLowerCase();
+          return `<button type="button" onclick="selectAlternativeChoice('${escapeHtml(opt)}')">${escapeHtml(opt)}${isPref ? ' ★' : ''}</button>`;
+        })
+        .join('');
+
+      pickerBox.style.display = 'grid';
+      pickerBox.innerHTML = `
+        <div><strong>Hinweis bei Allergien für „${escapeHtml(choiceInfo.originalTerm)}“:</strong> Welche verträgliche Variante möchtest du verwenden?</div>
+        <div class="recipe-btn-row">
+          ${optionButtonsHtml}
+          <button type="button" class="secondary" onclick="selectAlternativeChoice('${escapeHtml(choiceInfo.originalTerm)}', false)">Original behalten</button>
+        </div>
+      `;
+    }
+
+    function selectAlternativeChoice(chosenName, rememberChoice = true) {
+      const ctx = pendingAlternativeContext;
+      pendingAlternativeContext = null;
+      const pickerBox = document.getElementById('alternative-picker-box');
+      pickerBox.style.display = 'none';
+      pickerBox.innerHTML = '';
+
+      if (!ctx) return;
+      if (rememberChoice && chosenName && chosenName.toLowerCase() !== ctx.rawTerm.toLowerCase()) {
+        state.preferredAlternatives[normalizeSearchKey(ctx.rawTerm)] = chosenName;
+        saveData(STORAGE_KEYS.preferredAlternatives, state.preferredAlternatives);
+      }
+
+      const adaptedFrom = chosenName.toLowerCase() !== ctx.rawTerm.toLowerCase() ? ctx.rawTerm : '';
+      ctx.onComplete(chosenName, adaptedFrom);
+    }
+
+    function adaptItemToAllergies(rawName) {
+      const trimmed = String(rawName || '').trim();
+      if (!trimmed) return { name: '', adaptedFrom: '' };
+
+      const lower = trimmed.toLowerCase();
+      if (
+        lower.includes('roggenbrot') ||
+        lower.includes('pumpernickel') ||
+        lower.includes('laktosefrei') ||
+        lower.includes('glutenfrei') ||
+        lower.includes('nussfrei')
+      ) {
+        return { name: trimmed, adaptedFrom: '' };
+      }
+
+      const savedPref = state.preferredAlternatives[normalizeSearchKey(trimmed)];
+      if (savedPref) {
+        return { name: savedPref, adaptedFrom: trimmed };
+      }
+
+      const activeAllergies = [...state.allergies];
+      if (lower === 'laktose' || lower.includes('laktose')) {
+        if (!activeAllergies.some((a) => a.toLowerCase().trim() === 'laktose')) {
+          activeAllergies.push('laktose');
+        }
+      }
+
+      for (const allergy of activeAllergies) {
+        const allergyLower = allergy.toLowerCase().trim();
+        const mapForAllergy = ALLERGY_FREE_REPLACEMENTS[allergyLower];
+        if (!mapForAllergy) continue;
+
+        for (const [triggerKey, replacementLabel] of Object.entries(mapForAllergy)) {
+          if (lower === triggerKey || lower.endsWith(' ' + triggerKey) || lower.includes(triggerKey)) {
+            if (allergyLower === 'laktose' && (lower === 'laktose' || lower.includes('milch'))) {
+              return { name: 'Laktosefreie Milch', adaptedFrom: trimmed };
+            }
+            return { name: replacementLabel, adaptedFrom: trimmed };
+          }
+        }
+      }
+
+      return { name: trimmed, adaptedFrom: '' };
+    }
+
+    function revertItemForRemovedAllergy(itemName, removedAllergy, explicitOriginalName = '') {
+      const allergyLower = String(removedAllergy || '').toLowerCase().trim();
+      const reverseMap = REVERSE_ALLERGY_REPLACEMENTS[allergyLower] || {};
+      const itemLower = String(itemName || '').toLowerCase().trim();
+
+      if (explicitOriginalName && explicitOriginalName.trim()) {
+        return explicitOriginalName.trim();
+      }
+
+      for (const [freeLabel, baseLabel] of Object.entries(reverseMap)) {
+        if (itemLower === freeLabel || itemLower.includes(freeLabel)) {
+          return baseLabel;
+        }
+      }
+
+      return itemName;
+    }
+
+    function applyAllergiesAndReverts(removedAllergy = '') {
+      let shoppingChanged = false;
+      state.shopping = state.shopping
+        .map((item) => {
+          let nextName = item.name;
+          let nextOriginal = item.originalName || '';
+
+          if (removedAllergy) {
+            const reverted = revertItemForRemovedAllergy(nextName, removedAllergy, nextOriginal);
+            if (reverted !== nextName) {
+              nextName = reverted;
+              nextOriginal = '';
+              shoppingChanged = true;
+            }
+          }
+
+          const adapted = adaptItemToAllergies(nextName);
+          if (adapted.adaptedFrom && adapted.name !== nextName) {
+            nextOriginal = nextOriginal || adapted.adaptedFrom;
+            nextName = adapted.name;
+            shoppingChanged = true;
+          }
+
+          return {
+            ...item,
+            name: nextName,
+            ...(nextOriginal ? { originalName: nextOriginal } : {})
+          };
+        })
+        .filter((item) => item.name.toLowerCase() !== 'laktose');
+
+      if (shoppingChanged) {
+        saveData(STORAGE_KEYS.shopping, state.shopping);
+      }
+
+      let recipesChanged = false;
+      state.recipes = state.recipes.map((rec) => {
+        const nextIngs = (rec.ingredients || []).map((ing) => {
+          let currentIng = translateIngredientToGerman(ing);
+          if (currentIng !== ing) {
+            recipesChanged = true;
+          }
+          if (removedAllergy) {
+            const rev = revertItemForRemovedAllergy(currentIng, removedAllergy);
+            if (rev !== currentIng) {
+              currentIng = rev;
+              recipesChanged = true;
+            }
+          }
+          const ad = adaptItemToAllergies(currentIng);
+          if (ad.adaptedFrom && ad.name !== currentIng) {
+            recipesChanged = true;
+            return ad.name;
+          }
+          return currentIng;
+        });
+        return { ...rec, ingredients: nextIngs };
+      });
+
+      if (recipesChanged) {
+        saveData(STORAGE_KEYS.recipes, state.recipes);
+      }
+    }
+
+    function refreshAllListsWithAllergies() {
+      applyAllergiesAndReverts('');
+    }
+
+    function getCachedOrOnlineProductInfo(name) {
+      const key = normalizeSearchKey(name);
+      if (state.productCache[key] && state.productCache[key].found) {
+        return state.productCache[key];
+      }
+      for (const [k, v] of Object.entries(state.productCache)) {
+        if (v && v.found && (key.includes(k) || k.includes(key))) {
+          return v;
+        }
+      }
+      return null;
+    }
+
+    function getIngredientCalorieInfo(ingredientName, explicitOnlineInfo = null) {
+      const info = explicitOnlineInfo || getCachedOrOnlineProductInfo(ingredientName);
+      if (info && typeof info.kcal100g === 'number') {
+        return { kcal: info.kcal100g, unit: '100 g' };
+      }
+      return null;
+    }
+
+    function formatIngredientCalorieLabel(ingredientName, explicitOnlineInfo = null) {
+      const cal = getIngredientCalorieInfo(ingredientName, explicitOnlineInfo);
+      if (!cal) {
+        return navigator.onLine ? 'kcal aus Netz offen' : 'kcal offline ausstehend';
+      }
+      return `ca. ${cal.kcal} kcal / ${cal.unit}`;
+    }
+
+    function analyzeOnlineAllergiesForText(text, explicitOnlineInfo = null) {
+      const info = explicitOnlineInfo || getCachedOrOnlineProductInfo(text);
+      const rawAllergens = Array.isArray(info?.allergens) ? info.allergens : [];
+      const deAllergensSet = new Set(
+        rawAllergens.map((a) => translateAllergenToGerman(a)).filter(Boolean)
+      );
+      const fruitComponents = getFruitComponentsForText(text);
+      fruitComponents.forEach((fc) => deAllergensSet.add(fc));
+
+      const lower = String(text || '').toLowerCase();
+      if (
+        (lower.includes('roggenbrot') || lower.includes('pumpernickel') || lower.includes('weizen') || lower.includes('dinkel')) &&
+        !lower.includes('glutenfrei')
+      ) {
+        deAllergensSet.add('Gluten');
+      }
+
+      const onlineAllergens = Array.from(deAllergensSet);
+
+      if (state.allergies.length === 0) {
+        return { matches: [], onlineAllergens };
+      }
+
+      const ingTextLower = String(info?.ingredientsText || '').toLowerCase();
+
+      if (
+        (lower.includes('laktosefrei') && !lower.includes('milch')) ||
+        lower.includes('glutenfrei') ||
+        lower.includes('nussfrei')
+      ) {
+        return { matches: [], onlineAllergens };
+      }
+
+      const matches = [];
+      state.allergies.forEach((allergy) => {
+        const aLower = allergy.toLowerCase().trim();
+        if (!aLower) return;
+
+        const hitInAllergens = onlineAllergens.some(
+          (oa) => oa.toLowerCase().includes(aLower) || aLower.includes(oa.toLowerCase())
+        );
+        const hitInText = lower.includes(aLower) || ingTextLower.includes(aLower);
+
+        if (hitInAllergens || hitInText) {
+          matches.push(allergy);
+        }
+      });
+
+      return { matches, onlineAllergens };
+    }
+
+    /* --- Einkaufsliste --- */
+    document.getElementById('shopping-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('shopping-input');
+      const rawName = input.value.trim();
+      if (!rawName) return;
+
+      const translated = translateIngredientToGerman(rawName);
+      openAlternativePicker(translated, async (chosenName, adaptedFrom) => {
+        const added = addShoppingItem(chosenName, adaptedFrom);
+        input.value = '';
+        input.focus();
+        if (added) {
+          await searchAndEnrichShoppingItemOnline(added.id);
+        }
+      });
+    });
+
+    function addShoppingItem(name, explicitAdaptedFrom = '') {
+      const rawTrimmed = String(name || '').trim();
+      if (!rawTrimmed) return null;
+
+      let finalName = translateIngredientToGerman(rawTrimmed) || rawTrimmed;
+      let adaptedFrom = explicitAdaptedFrom;
+
+      if (!adaptedFrom) {
+        const adapted = adaptItemToAllergies(finalName);
+        if (adapted.adaptedFrom) {
+          finalName = adapted.name;
+          adaptedFrom = adapted.adaptedFrom;
+        }
+      }
+
+      if (finalName.toLowerCase() === 'laktose') {
+        finalName = 'Laktosefreie Milch';
+      }
+
+      const existing = state.shopping.find(
+        (item) => item.name.toLowerCase() === finalName.toLowerCase()
+      );
+      if (existing) {
+        existing.checked = false;
+        existing.pendingOnlineLookup = true;
+        if (adaptedFrom && !existing.originalName) {
+          existing.originalName = adaptedFrom;
+        }
+        saveData(STORAGE_KEYS.shopping, state.shopping);
+        renderShopping();
+        return existing;
+      }
+
+      const newItem = {
+        id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: finalName,
+        ...(adaptedFrom ? { originalName: adaptedFrom } : {}),
+        checked: false,
+        pendingOnlineLookup: true,
+        onlineInfo: getCachedOrOnlineProductInfo(finalName) || null
+      };
+      state.shopping.unshift(newItem);
+      saveData(STORAGE_KEYS.shopping, state.shopping);
+      renderShopping();
+      return newItem;
+    }
+
+    function toggleShoppingItem(id) {
+      const item = state.shopping.find((i) => i.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      saveData(STORAGE_KEYS.shopping, state.shopping);
+      renderShopping();
+      renderRecipes();
+    }
+
+    function deleteShoppingItem(id) {
+      state.shopping = state.shopping.filter((i) => i.id !== id);
+      saveData(STORAGE_KEYS.shopping, state.shopping);
+      renderShopping();
+      renderRecipes();
+    }
+
+    function renderShopping() {
+      const list = document.getElementById('shopping-list');
+      if (state.shopping.length === 0) {
+        list.innerHTML = '<li class="muted">Noch nichts auf der Einkaufsliste.</li>';
+        return;
+      }
+
+      list.innerHTML = state.shopping
+        .map((item) => {
+          const { matches, onlineAllergens } = analyzeOnlineAllergiesForText(item.name, item.onlineInfo);
+          const warningHtml =
+            matches.length > 0
+              ? `<div class="item-allergy-alert">Vorwarnung – Allergen / Unverträglichkeit erkannt: ${escapeHtml(matches.join(', '))}</div>`
+              : '';
+
+          const metaParts = [];
+          if (onlineAllergens.length > 0) {
+            metaParts.push(`Inhaltsstoffe / Allergene: ${onlineAllergens.join(', ')}`);
+          }
+          if (item.onlineStatusNote) {
+            metaParts.push(item.onlineStatusNote);
+          }
+          const metaHtml =
+            metaParts.length > 0
+              ? `<div class="item-online-meta">${escapeHtml(metaParts.join(' · '))}</div>`
+              : '';
+
+          return `
+            <li class="item-row">
+              <div class="item-main">
+                <label class="item-label">
+                  <input
+                    type="checkbox"
+                    ${item.checked ? 'checked' : ''}
+                    onchange="toggleShoppingItem('${item.id}')"
+                  />
+                  <span class="${item.checked ? 'done' : ''}">${escapeHtml(item.name)}</span>
+                  <span class="kcal-badge">${escapeHtml(formatIngredientCalorieLabel(item.name, item.onlineInfo))}</span>
+                </label>
+                ${warningHtml}
+                ${metaHtml}
+              </div>
+              <button type="button" class="secondary" onclick="deleteShoppingItem('${item.id}')">Löschen</button>
+            </li>
+          `;
+        })
+        .join('');
+    }
+
+    /* --- Allergien --- */
+    document.getElementById('allergy-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('allergy-input');
+      const value = input.value.trim();
+      if (!value) return;
+
+      addAllergyEntry(value);
+      input.value = '';
+    });
+
+    function addAllergyEntry(value) {
+      const clean = String(value || '').trim();
+      if (!clean) return;
+      if (!state.allergies.some((a) => a.toLowerCase() === clean.toLowerCase())) {
+        state.allergies.push(clean);
+        saveData(STORAGE_KEYS.allergies, state.allergies);
+        refreshAllListsWithAllergies();
+        renderShopping();
+        renderAllergies();
+        renderRecipes();
+        renderCookableRecipes();
+      }
+    }
+
+    function removeAllergy(index) {
+      const removed = state.allergies[index] || '';
+      state.allergies.splice(index, 1);
+      saveData(STORAGE_KEYS.allergies, state.allergies);
+      applyAllergiesAndReverts(removed);
+      renderShopping();
+      renderAllergies();
+      renderRecipes();
+      renderCookableRecipes();
+    }
+
+    function renderAllergies() {
+      const container = document.getElementById('allergy-tags');
+      if (state.allergies.length === 0) {
+        container.innerHTML = '<span class="muted">Keine Allergien hinterlegt.</span>';
+        return;
+      }
+
+      container.innerHTML = state.allergies
+        .map(
+          (allergy, idx) => `
+          <span class="tag">
+            ${escapeHtml(allergy)}
+            <button type="button" onclick="removeAllergy(${idx})" title="Entfernen">×</button>
+          </span>
+        `
+        )
+        .join('');
+    }
+
+    /* --- Rezepte (Suche startet erst nach ausdrücklicher Bestätigung) --- */
+    function getCachedRecipe(title) {
+      const key = normalizeSearchKey(title);
+      const cached = state.recipeCache[key];
+      if (cached && cached.found && Array.isArray(cached.ingredients)) {
+        return {
+          ...cached,
+          ingredients: cached.ingredients.map((i) => normalizeGermanAndAllergies(i))
+        };
+      }
+      return null;
+    }
+
+    document.getElementById('recipe-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById('recipe-title');
+      const statusEl = document.getElementById('recipe-auto-status');
+
+      const rawTitle = titleInput.value.trim();
+      if (!rawTitle) return;
+
+      const { value: title } = applyVoiceWordCorrections(rawTitle);
+      const servings = DEFAULT_SERVINGS;
+
+      let ingredients = [];
+      let finalSteps = [];
+      let pendingOnlineLookup = true;
+      let lookupAttempted = false;
+
+      if (navigator.onLine) {
+        statusEl.textContent = `Suche & übersetze „${title}“ im Internet…`;
+        const onlineData = await fetchRecipeDataOnline(title, true);
+        lookupAttempted = true;
+        if (onlineData && onlineData.found && onlineData.ingredients.length > 0) {
+          ingredients = onlineData.ingredients.map((i) => normalizeGermanAndAllergies(i));
+          if (onlineData.steps.length > 0) {
+            finalSteps = onlineData.steps;
+          }
+          pendingOnlineLookup = false;
+        }
+      }
+
+      const recId = 'rec_' + Date.now();
+      state.recipes.unshift({
+        id: recId,
+        title,
+        servings,
+        ingredients,
+        steps: finalSteps,
+        pendingOnlineLookup,
+        lookupAttempted
+      });
+
+      saveData(STORAGE_KEYS.recipes, state.recipes);
+      titleInput.value = '';
+
+      if (ingredients.length > 0) {
+        const formattedPreview = ingredients.map((i) => formatIngredientWithQuantity(i, servings));
+        statusEl.textContent = `Rezept „${title}“ aus dem Netz geladen: ${formattedPreview.join(', ')}`;
+      } else if (!navigator.onLine) {
+        statusEl.textContent = `Kein Netz – „${title}“ wird gespeichert und automatisch gesucht, sobald wieder Netz da ist.`;
+      } else {
+        statusEl.textContent = `Kein direkter Netz-Treffer für „${title}“ gefunden.`;
+      }
+
+      renderRecipes();
+      renderCookableRecipes();
+    });
+
+    function updateRecipeServings(recipeId, newServingsVal) {
+      const recipe = state.recipes.find((r) => r.id === recipeId);
+      if (!recipe) return;
+      recipe.servings = sanitizeServings(newServingsVal);
+      saveData(STORAGE_KEYS.recipes, state.recipes);
+      renderRecipes();
+    }
+
+    function getEffectiveIngredients(recipe) {
+      if (recipe && Array.isArray(recipe.ingredients) && recipe.ingredients.length > 0) {
+        return recipe.ingredients.map((i) => normalizeGermanAndAllergies(i));
+      }
+      const cached = getCachedRecipe(recipe?.title || '');
+      if (cached && Array.isArray(cached.ingredients)) {
+        return cached.ingredients.map((i) => normalizeGermanAndAllergies(i));
+      }
+      return [];
+    }
+
+    function getStepsForRecipe(recipe) {
+      if (recipe && Array.isArray(recipe.steps) && recipe.steps.length > 0) {
+        return recipe.steps;
+      }
+      const cached = getCachedRecipe(recipe?.title || '');
+      if (cached && Array.isArray(cached.steps) && cached.steps.length > 0) {
+        return cached.steps;
+      }
+      return [
+        navigator.onLine
+          ? 'Zubereitungsschritte im Netz noch nicht hinterlegt.'
+          : 'Zubereitung wird gesucht, sobald wieder eine Netzwerkverbindung besteht.'
+      ];
+    }
+
+    function isIngredientCheckedOnShoppingList(ingName) {
+      const lowerIng = String(ingName || '').toLowerCase().trim();
+      if (!lowerIng) return false;
+      return state.shopping.some((item) => {
+        if (!item.checked) return false;
+        const lowerItem = item.name.toLowerCase().trim();
+        return lowerItem === lowerIng || lowerItem.includes(lowerIng) || lowerIng.includes(lowerItem);
+      });
+    }
+
+    function getIngredientShoppingState(ingredients) {
+      const bought = [];
+      const missing = [];
+      ingredients.forEach((ing) => {
+        if (isIngredientCheckedOnShoppingList(ing)) {
+          bought.push(ing);
+        } else {
+          missing.push(ing);
+        }
+      });
+      return { bought, missing };
+    }
+
+    async function addRecipeToShopping(recipeId) {
+      const recipe = state.recipes.find((r) => r.id === recipeId);
+      if (!recipe) return;
+
+      const servings = sanitizeServings(recipe.servings);
+      const ings = getEffectiveIngredients(recipe);
+      if (ings.length === 0) {
+        alert(`Für "${recipe.title}" liegen aktuell keine Zutaten aus der Netz-Suche vor.`);
+        return;
+      }
+
+      for (const ing of ings) {
+        const qty = getIngredientAmountLabel(ing, servings);
+        const entryName = qty ? `${ing} (${qty})` : ing;
+        const added = addShoppingItem(entryName);
+        if (added) {
+          await searchAndEnrichShoppingItemOnline(added.id);
+        }
+      }
+    }
+
+    async function addMissingRecipeIngredientsToShopping(recipeId) {
+      const recipe = state.recipes.find((r) => r.id === recipeId);
+      if (!recipe) return;
+
+      const servings = sanitizeServings(recipe.servings);
+      const ings = getEffectiveIngredients(recipe);
+      const { missing } = getIngredientShoppingState(ings);
+      if (missing.length === 0) {
+        alert(`Alle Zutaten für "${recipe.title}" sind bereits als gekauft abgehakt!`);
+        return;
+      }
+
+      for (const ing of missing) {
+        const qty = getIngredientAmountLabel(ing, servings);
+        const entryName = qty ? `${ing} (${qty})` : ing;
+        const added = addShoppingItem(entryName);
+        if (added) {
+          await searchAndEnrichShoppingItemOnline(added.id);
+        }
+      }
+    }
+
+    function toggleRecipeSteps(recipeId) {
+      if (expandedRecipeSteps.has(recipeId)) {
+        expandedRecipeSteps.delete(recipeId);
+      } else {
+        expandedRecipeSteps.add(recipeId);
+      }
+      renderRecipes();
+    }
+
+    function deleteRecipe(recipeId) {
+      state.recipes = state.recipes.filter((r) => r.id !== recipeId);
+      expandedRecipeSteps.delete(recipeId);
+      saveData(STORAGE_KEYS.recipes, state.recipes);
+      renderRecipes();
+      renderCookableRecipes();
+    }
+
+    function buildRecipeCalorieSummary(ingredients, servings = DEFAULT_SERVINGS) {
+      const safeServings = sanitizeServings(servings);
+      const factor = safeServings / DEFAULT_SERVINGS;
+      let totalKcal = 0;
+      let knownCount = 0;
+
+      const details = ingredients.map((ing) => {
+        const qtyLabel = getIngredientAmountLabel(ing, safeServings);
+        const displayName = qtyLabel ? `${qtyLabel} ${ing}` : ing;
+        const cal = getIngredientCalorieInfo(ing);
+        if (cal) {
+          totalKcal += Math.round(cal.kcal * factor);
+          knownCount += 1;
+          return `${displayName} (~${cal.kcal} kcal/${cal.unit})`;
+        }
+        return `${displayName} (kcal offen)`;
+      });
+
+      const totalText =
+        knownCount > 0
+          ? `Kalorien gesamt für ${safeServings} ${safeServings === 1 ? 'Person' : 'Personen'} (Netz-Richtwerte): ca. ${totalKcal} kcal`
+          : navigator.onLine
+            ? 'Kalorien gesamt: noch keine Netz-Nährwerte vorhanden'
+            : 'Kalorien gesamt: wird nach Netzwerkverbindung ermittelt';
+
+      return {
+        detailsText: details.length > 0 ? `Zutaten & Mengen: ${details.join(', ')}` : 'Keine Netz-Zutaten vorhanden',
+        totalText
+      };
+    }
+
+    function renderRecipes() {
+      const container = document.getElementById('recipe-list');
+      if (state.recipes.length === 0) {
+        container.innerHTML = '<p class="muted">Noch keine Rezepte gespeichert.</p>';
+        return;
+      }
+
+      container.innerHTML = state.recipes
+        .map((recipe) => {
+          const servings = sanitizeServings(recipe.servings);
+          const effectiveIngredients = getEffectiveIngredients(recipe);
+          const { bought, missing } = getIngredientShoppingState(effectiveIngredients);
+
+          const allergyMatches = [];
+          effectiveIngredients.forEach((ing) => {
+            const { matches } = analyzeOnlineAllergiesForText(ing);
+            matches.forEach((m) => allergyMatches.push(`${ing} (${m})`));
+          });
+
+          const warningHtml =
+            allergyMatches.length > 0
+              ? `<div class="warning-box">Achtung – Allergen-Treffer: ${escapeHtml(allergyMatches.join(', '))}</div>`
+              : '';
+
+          const calSummary = buildRecipeCalorieSummary(effectiveIngredients, servings);
+          const boughtFormatted = bought.map((i) => formatIngredientWithQuantity(i, servings));
+          const missingFormatted = missing.map((i) => formatIngredientWithQuantity(i, servings));
+          const boughtText = boughtFormatted.length > 0 ? boughtFormatted.join(', ') : 'noch keine';
+          const missingText =
+            effectiveIngredients.length === 0
+              ? !navigator.onLine
+                ? 'kein Netz – sucht automatisch sobald Netz da ist'
+                : recipe.lookupAttempted
+                  ? 'kein Netz-Treffer gefunden (wird bei neuer Verbindung erneut geprüft)'
+                  : 'wird im Internet gesucht…'
+              : missingFormatted.length > 0
+                ? missingFormatted.join(', ')
+                : 'alles vorhanden/abgehakt';
+
+          const isOpen = expandedRecipeSteps.has(recipe.id);
+          const steps = getStepsForRecipe(recipe);
+          const prepHtml = isOpen
+            ? `<div class="prep-box">
+                 <strong>Zubereitung (${servings} ${servings === 1 ? 'Person' : 'Personen'}):</strong>
+                 <ol>${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
+               </div>`
+            : '';
+
+          return `
+            <article class="recipe-card">
+              <div class="recipe-header-row">
+                <h3>${escapeHtml(recipe.title)}</h3>
+                <div class="servings-row">
+                  <label for="servings-${escapeHtml(recipe.id)}">Personen:</label>
+                  <input
+                    type="number"
+                    id="servings-${escapeHtml(recipe.id)}"
+                    class="servings-input"
+                    min="1"
+                    max="20"
+                    value="${servings}"
+                    onchange="updateRecipeServings('${recipe.id}', this.value)"
+                  />
+                </div>
+              </div>
+              <p class="muted">${escapeHtml(calSummary.detailsText)}</p>
+              <p class="status-line"><strong>Bereits gekauft (abgehakt):</strong> ${escapeHtml(boughtText)}</p>
+              <p class="status-line"><strong>Noch offen / benötigt:</strong> ${escapeHtml(missingText)}</p>
+              <p class="kcal-summary">${escapeHtml(calSummary.totalText)}</p>
+              ${warningHtml}
+              <div class="recipe-actions">
+                <button type="button" onclick="addRecipeToShopping('${recipe.id}')">Zutaten auf Einkaufsliste</button>
+                <button type="button" class="secondary" onclick="addMissingRecipeIngredientsToShopping('${recipe.id}')">Nur fehlende kaufen</button>
+                <button type="button" class="secondary" onclick="toggleRecipeSteps('${recipe.id}')">${isOpen ? 'Zubereitung ausblenden' : 'Zubereitung anzeigen'}</button>
+                <button type="button" class="secondary" onclick="deleteRecipe('${recipe.id}')">Rezept löschen</button>
+              </div>
+              ${prepHtml}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function handleCookableSubmit(event) {
+      if (event) event.preventDefault();
+      renderCookableRecipes();
+    }
+
+    function renderCookableRecipes() {
+      const inputEl = document.getElementById('cookable-input');
+      const container = document.getElementById('cookable-results');
+      const raw = inputEl.value.trim();
+
+      if (!raw) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const availableTerms = raw
+        .split(/[,\s]+/)
+        .map((t) => t.trim().toLowerCase())
+        .filter(Boolean);
+
+      const allRecipes = [
+        ...state.recipes.map((r) => ({ title: r.title, ingredients: getEffectiveIngredients(r) })),
+        ...Object.values(state.recipeCache)
+          .filter((c) => c && c.found && Array.isArray(c.ingredients))
+          .map((c) => ({
+            title: c.title,
+            ingredients: c.ingredients.map((i) => normalizeGermanAndAllergies(i))
+          }))
+      ];
+
+      const scored = allRecipes
+        .map((dish) => {
+          const matchedIngredients = dish.ingredients.filter((ing) => {
+            const ingLower = ing.toLowerCase();
+            return availableTerms.some(
+              (term) => ingLower.includes(term) || term.includes(ingLower)
+            );
+          });
+          return { ...dish, matchedIngredients };
+        })
+        .filter((d) => d.matchedIngredients.length > 0)
+        .sort((a, b) => b.matchedIngredients.length - a.matchedIngredients.length);
+
+      if (scored.length === 0) {
+        container.innerHTML =
+          '<p class="muted">Keine passenden Netz-Rezepte für diese Produkte gefunden. Speichere Gerichte unter „Rezepte“, um sie aus dem Netz zu laden.</p>';
+        return;
+      }
+
+      container.innerHTML = scored
+        .map(
+          (dish) => `
+            <div class="cookable-card">
+              <div><strong>${escapeHtml(dish.title)}</strong> (${dish.matchedIngredients.length} passende Zutat(en): ${escapeHtml(dish.matchedIngredients.join(', '))})</div>
+              <div class="muted">Zutaten: ${escapeHtml(dish.ingredients.join(', '))}</div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    /* --- Direktes Live-Kameratool + Obst/Gemüse/Bild-Vorauswertung --- */
+    let currentCameraDataUrl = '';
+    let currentCameraContext = 'shopping';
+    let activeMediaStream = null;
+    let cameraAutoHideTimer = null;
+
+    function clearCameraAutoHideTimer() {
+      if (cameraAutoHideTimer !== null) {
+        clearTimeout(cameraAutoHideTimer);
+        cameraAutoHideTimer = null;
+      }
+    }
+
+    function stopLiveCameraStream() {
+      if (activeMediaStream) {
+        activeMediaStream.getTracks().forEach((track) => track.stop());
+        activeMediaStream = null;
+      }
+      const videoEl = document.getElementById('camera-video');
+      if (videoEl) {
+        videoEl.srcObject = null;
+      }
+    }
+
+    function getContextPromptLabel() {
+      const labelMap = {
+        shopping: 'Erkannter Artikel für Einkaufsliste (prüfen & bestätigen):',
+        allergy: 'Erkanntes Produkt auf Allergene prüfen & bestätigen:',
+        cookable: 'Erkannte Zutat für „Was kochen?“ prüfen & bestätigen:'
+      };
+      return labelMap[currentCameraContext] || 'Foto bestätigen & suchen:';
+    }
+
+    function detectProduceOrItemFromImageDataUrl(dataUrl, fileName = '') {
+      const cleanedFile = String(fileName || '')
+        .replace(/\.[^.]+$/, '')
+        .replace(/^(img|dsc|photo|foto|pxl|screenshot)[-_ ]*/i, '')
+        .replace(/[-_]+/g, ' ')
+        .trim();
+
+      if (cleanedFile && !/^\d+$/.test(cleanedFile)) {
+        const lowerFile = cleanedFile.toLowerCase();
+        for (const key of Object.keys(FRUIT_INTOLERANCE_ITEMS)) {
+          if (lowerFile.includes(key)) {
+            return cleanedFile.charAt(0).toUpperCase() + cleanedFile.slice(1);
+          }
+        }
+        return cleanedFile.charAt(0).toUpperCase() + cleanedFile.slice(1);
+      }
+
+      if (!dataUrl) return '';
+
+      try {
+        const tempImg = new Image();
+        tempImg.src = dataUrl;
+        const c = document.createElement('canvas');
+        c.width = 24;
+        c.height = 24;
+        const ctx = c.getContext('2d');
+        if (!ctx || !tempImg.complete || !tempImg.naturalWidth) return '';
+        ctx.drawImage(tempImg, 0, 0, 24, 24);
+        const pixels = ctx.getImageData(0, 0, 24, 24).data;
+
+        let rSum = 0;
+        let gSum = 0;
+        let bSum = 0;
+        let count = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          rSum += pixels[i];
+          gSum += pixels[i + 1];
+          bSum += pixels[i + 2];
+          count += 1;
+        }
+        if (count === 0) return '';
+        const r = rSum / count;
+        const g = gSum / count;
+        const b = bSum / count;
+
+        if (r > 180 && g > 170 && b < 110) return 'Banane';
+        if (r > 185 && g > 155 && b < 70) return 'Zitrone';
+        if (r > 195 && g > 110 && b < 55) return 'Orange';
+        if (r > 165 && g < 95 && b < 95) return 'Erdbeeren';
+        if (r > 165 && g < 110 && b < 85) return 'Tomaten';
+        if (g > 135 && r < 145 && b < 115) return 'Gurke';
+        if (r > 195 && g > 115 && b < 45) return 'Karotten';
+        if (r > 135 && g > 145 && b < 95) return 'Apfel';
+      } catch {}
+
+      return '';
+    }
+
+    function getInitialSuggestionForPhoto(fileName = '', dataUrl = '') {
+      const fieldMap = {
+        shopping: 'shopping-input',
+        allergy: 'allergy-input',
+        cookable: 'cookable-input'
+      };
+      const typedVal = document.getElementById(fieldMap[currentCameraContext] || 'shopping-input').value.trim();
+      if (typedVal) return typedVal;
+
+      return detectProduceOrItemFromImageDataUrl(dataUrl, fileName);
+    }
+
+    async function triggerCameraForContext(context) {
+      clearCameraAutoHideTimer();
+      currentCameraContext = context || 'shopping';
+      stopFieldVoiceInput('');
+      stopCategoryVoiceInput('');
+
+      const panel = document.getElementById('camera-panel');
+      const liveBox = document.getElementById('camera-live-box');
+      const capturedBox = document.getElementById('camera-captured-box');
+      const resultBox = document.getElementById('camera-search-result');
+      const permStatus = document.getElementById('camera-permission-status');
+      const contextLabel = document.getElementById('camera-context-label');
+
+      contextLabel.textContent = getContextPromptLabel();
+      panel.style.display = 'grid';
+      capturedBox.style.display = 'none';
+      resultBox.style.display = 'none';
+      resultBox.innerHTML = '';
+      stopLiveCameraStream();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        liveBox.style.display = 'none';
+        permStatus.textContent = 'Live-Kamera wird hier nicht unterstützt – nutze den Datei-/Kamera-Dialog.';
+        triggerFallbackFileCamera();
+        return;
+      }
+
+      liveBox.style.display = 'grid';
+      permStatus.textContent = 'Kamera-Freigabe wird angefordert…';
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        activeMediaStream = stream;
+        const videoEl = document.getElementById('camera-video');
+        videoEl.srcObject = stream;
+        await videoEl.play().catch(() => {});
+        permStatus.textContent = 'Kamera aktiv – klicke auf „Foto aufnehmen“.';
+      } catch (err) {
+        liveBox.style.display = 'none';
+        if (window.location.protocol === 'file:') {
+          permStatus.textContent =
+            'Direkte Live-Kamera ist bei file:// ggf. blockiert – nutze den Datei-/Kamera-Dialog.';
+          triggerFallbackFileCamera();
+        } else {
+          permStatus.textContent = `Live-Kamera nicht verfügbar (${err?.message || 'Fehler'}) – Fallback geöffnet.`;
+          triggerFallbackFileCamera();
+        }
+      }
+    }
+
+    function capturePhotoFromLiveStream() {
+      const videoEl = document.getElementById('camera-video');
+      const permStatus = document.getElementById('camera-permission-status');
+
+      if (!videoEl || !videoEl.videoWidth || !videoEl.videoHeight) {
+        permStatus.textContent = 'Vorschaubild noch nicht bereit – bitte kurz warten.';
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = videoEl.videoWidth;
+      canvas.height = videoEl.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+      currentCameraDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      stopLiveCameraStream();
+
+      document.getElementById('camera-live-box').style.display = 'none';
+      const previewImg = document.getElementById('camera-preview-img');
+      previewImg.src = currentCameraDataUrl;
+      document.getElementById('camera-captured-box').style.display = 'flex';
+
+      const termInput = document.getElementById('camera-confirm-term');
+      const detected = getInitialSuggestionForPhoto('', currentCameraDataUrl);
+      termInput.value = detected;
+      termInput.focus();
+      permStatus.textContent = detected
+        ? `Vorauswertung: „${detected}“ – bitte prüfen/anpassen und „Bestätigen & suchen“ klicken.`
+        : 'Foto aufgenommen – bitte Artikel/Obst/Gemüse eingeben oder per Sprache ergänzen und „Bestätigen & suchen“ klicken.';
+    }
+
+    function retakeCameraPhoto() {
+      triggerCameraForContext(currentCameraContext);
+    }
+
+    function triggerFallbackFileCamera() {
+      const fileInput = document.getElementById('camera-file-input');
+      fileInput.value = '';
+      fileInput.click();
+    }
+
+    function handleCameraPhotoSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      clearCameraAutoHideTimer();
+      stopLiveCameraStream();
+      const panel = document.getElementById('camera-panel');
+      const liveBox = document.getElementById('camera-live-box');
+      const capturedBox = document.getElementById('camera-captured-box');
+      const previewImg = document.getElementById('camera-preview-img');
+      const termInput = document.getElementById('camera-confirm-term');
+      const resultBox = document.getElementById('camera-search-result');
+      const permStatus = document.getElementById('camera-permission-status');
+
+      panel.style.display = 'grid';
+      liveBox.style.display = 'none';
+      capturedBox.style.display = 'flex';
+      resultBox.style.display = 'none';
+      resultBox.innerHTML = '';
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        currentCameraDataUrl = String(e.target?.result || '');
+        previewImg.onload = () => {
+          const detected = getInitialSuggestionForPhoto(file.name, currentCameraDataUrl);
+          termInput.value = detected;
+          termInput.focus();
+          permStatus.textContent = detected
+            ? `Vorauswertung: „${detected}“ – bitte prüfen/anpassen und „Bestätigen & suchen“ klicken.`
+            : 'Bild übernommen – bitte Artikel/Obst/Gemüse eintragen und „Bestätigen & suchen“ klicken.';
+        };
+        previewImg.src = currentCameraDataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function confirmAndSearchCameraPhoto() {
+      clearCameraAutoHideTimer();
+      const termInput = document.getElementById('camera-confirm-term');
+      const resultBox = document.getElementById('camera-search-result');
+      const rawQuery = termInput.value.trim();
+
+      if (!rawQuery) {
+        alert('Bitte gib den erkannten Artikel / das Obst oder Gemüse ein.');
+        termInput.focus();
+        return;
+      }
+
+      const { value: correctedQuery } = applyVoiceWordCorrections(rawQuery);
+      const query = translateIngredientToGerman(correctedQuery);
+      termInput.value = query;
+
+      const onlineProd = await fetchProductDataOnline(query, true);
+      const { matches, onlineAllergens } = analyzeOnlineAllergiesForText(query, onlineProd);
+      const calLabel = formatIngredientCalorieLabel(query, onlineProd);
+
+      if (currentCameraContext === 'allergy') {
+        const statusSummary =
+          matches.length > 0
+            ? `Allergen-Treffer für deine Liste: ${matches.join(', ')}`
+            : onlineAllergens.length > 0
+              ? `Inhaltsstoffe / Allergene: ${onlineAllergens.join(', ')}`
+              : navigator.onLine
+                ? 'Keine besonderen Allergene / Unverträglichkeiten gefunden.'
+                : 'Kein Netz – wird geprüft, sobald Verbindung besteht.';
+
+        resultBox.style.display = 'grid';
+        resultBox.innerHTML = `
+          <div><strong>Ergebnis für „${escapeHtml(query)}“:</strong></div>
+          <div>${escapeHtml(statusSummary)}</div>
+          <div class="recipe-btn-row">
+            <button type="button" onclick="applyConfirmedCameraAction()">Als Allergie merken</button>
+            <button type="button" class="secondary" onclick="addShoppingItemAndCloseCamera('${escapeHtml(query)}')">Auf Einkaufsliste setzen</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (currentCameraContext === 'cookable') {
+        const cookInput = document.getElementById('cookable-input');
+        const existing = cookInput.value.trim();
+        cookInput.value = existing ? `${existing}, ${query}` : query;
+        renderCookableRecipes();
+        closeCameraPanel();
+        return;
+      }
+
+      resultBox.style.display = 'grid';
+      resultBox.innerHTML = `
+        <div><strong>Ergebnis für „${escapeHtml(query)}“:</strong></div>
+        <div>Kalorien: <strong>${escapeHtml(calLabel)}</strong></div>
+        <div>${onlineAllergens.length > 0 ? `Inhaltsstoffe / Allergene: ${escapeHtml(onlineAllergens.join(', '))}` : 'Inhaltsstoffe / Allergene: keine angegeben'}</div>
+        ${matches.length > 0 ? `<div class="warning-box">Allergen-Warnung: ${escapeHtml(matches.join(', '))}</div>` : ''}
+        <div class="recipe-btn-row">
+          <button type="button" onclick="applyConfirmedCameraAction()">Auf Einkaufsliste setzen</button>
+        </div>
+      `;
+    }
+
+    async function addShoppingItemAndCloseCamera(itemName) {
+      openAlternativePicker(itemName, async (chosenName, adaptedFrom) => {
+        const added = addShoppingItem(chosenName, adaptedFrom);
+        closeCameraPanel();
+        if (added) {
+          await searchAndEnrichShoppingItemOnline(added.id);
+        }
+      });
+    }
+
+    async function applyConfirmedCameraAction() {
+      const query = document.getElementById('camera-confirm-term').value.trim();
+      if (!query) return;
+
+      if (currentCameraContext === 'allergy') {
+        addAllergyEntry(query);
+        document.getElementById('allergy-voice-status').textContent = `Allergie gemerkt: „${query}“.`;
+        closeCameraPanel();
+        return;
+      }
+
+      openAlternativePicker(query, async (chosenName, adaptedFrom) => {
+        const added = addShoppingItem(chosenName, adaptedFrom);
+        closeCameraPanel();
+        if (added) {
+          await searchAndEnrichShoppingItemOnline(added.id);
+        }
+      });
+    }
+
+    function closeCameraPanel() {
+      clearCameraAutoHideTimer();
+      stopLiveCameraStream();
+      currentCameraDataUrl = '';
+      document.getElementById('camera-panel').style.display = 'none';
+      document.getElementById('camera-live-box').style.display = 'none';
+      document.getElementById('camera-captured-box').style.display = 'none';
+      document.getElementById('camera-preview-img').removeAttribute('src');
+      document.getElementById('camera-confirm-term').value = '';
+      document.getElementById('camera-permission-status').textContent = '';
+      document.getElementById('camera-search-result').style.display = 'none';
+      document.getElementById('camera-search-result').innerHTML = '';
+    }
+
+    /* --- Spracheingabe --- */
+    const PAUSE_COMMIT_MS = 1000;
+    let activeFieldContext = null;
+    let fieldRecognition = null;
+    let fieldListening = false;
+    let pauseTimerId = null;
+    let queuedFinalText = '';
+    let latestInterimText = '';
+    let lastCommittedText = '';
+    let lastCommittedAt = 0;
+
+    const CONTEXT_CONFIG = {
+      shopping: {
+        inputId: 'shopping-input',
+        btnId: 'shopping-mic-btn',
+        statusId: 'shopping-voice-status',
+        commitMode: 'shopping'
+      },
+      allergy: {
+        inputId: 'allergy-input',
+        btnId: 'allergy-mic-btn',
+        statusId: 'allergy-voice-status',
+        commitMode: 'allergy'
+      },
+      recipe: {
+        inputId: 'recipe-title',
+        btnId: 'recipe-mic-btn',
+        statusId: 'recipe-auto-status',
+        commitMode: 'fill'
+      },
+      cookable: {
+        inputId: 'cookable-input',
+        btnId: 'cookable-mic-btn',
+        statusId: 'cookable-voice-status',
+        commitMode: 'cookable'
+      }
+    };
+
+    function clearPauseTimer() {
+      if (pauseTimerId !== null) {
+        clearTimeout(pauseTimerId);
+        pauseTimerId = null;
+      }
+    }
+
+    function applyVoiceWordCorrections(rawText) {
+      const cleaned = String(rawText || '')
+        .replace(/[.,!?]+$/g, '')
+        .trim();
+      if (!cleaned) {
+        return { value: '', correctedFrom: '' };
+      }
+
+      const lower = cleaned.toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(VOICE_WORD_CORRECTIONS, lower)) {
+        const replacement = VOICE_WORD_CORRECTIONS[lower];
+        return {
+          value: replacement,
+          correctedFrom: replacement.toLowerCase() !== lower ? cleaned : ''
+        };
+      }
+
+      const words = cleaned.split(/\s+/);
+      let anyCorrected = false;
+      const correctedWords = words.map((w) => {
+        const wLower = w.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(VOICE_WORD_CORRECTIONS, wLower)) {
+          const rep = VOICE_WORD_CORRECTIONS[wLower];
+          if (rep.toLowerCase() !== wLower) anyCorrected = true;
+          return rep;
+        }
+        return w;
+      });
+
+      const joined = correctedWords.join(' ');
+      const formatted = joined.charAt(0).toUpperCase() + joined.slice(1);
+      return {
+        value: formatted,
+        correctedFrom: anyCorrected ? cleaned : ''
+      };
+    }
+
+    async function commitQueuedFinalForContext(ctxKey) {
+      clearPauseTimer();
+      const cfg = CONTEXT_CONFIG[ctxKey];
+      if (!cfg) return;
+
+      const raw = queuedFinalText || latestInterimText;
+      queuedFinalText = '';
+      latestInterimText = '';
+
+      const { value: formatted } = applyVoiceWordCorrections(raw);
+      const inputEl = document.getElementById(cfg.inputId);
+      const statusEl = document.getElementById(cfg.statusId);
+
+      if (!formatted) {
+        if (cfg.commitMode === 'shopping' || cfg.commitMode === 'allergy') {
+          inputEl.value = '';
+        }
+        return;
+      }
+
+      const now = Date.now();
+      if (
+        (cfg.commitMode === 'shopping' || cfg.commitMode === 'allergy') &&
+        formatted.toLowerCase() === lastCommittedText.toLowerCase() &&
+        now - lastCommittedAt < 1500
+      ) {
+        inputEl.value = '';
+        return;
+      }
+
+      lastCommittedText = formatted;
+      lastCommittedAt = now;
+
+      if (cfg.commitMode === 'shopping') {
+        inputEl.value = '';
+        openAlternativePicker(formatted, async (chosenName, adaptedFrom) => {
+          const added = addShoppingItem(chosenName, adaptedFrom);
+          if (added) {
+            await searchAndEnrichShoppingItemOnline(added.id);
+          }
+        });
+      } else if (cfg.commitMode === 'allergy') {
+        addAllergyEntry(formatted);
+        inputEl.value = '';
+      } else if (cfg.commitMode === 'cookable') {
+        const prev = inputEl.value.trim();
+        inputEl.value = prev ? `${prev}, ${formatted}` : formatted;
+        renderCookableRecipes();
+      } else {
+        inputEl.value = formatted;
+        if (statusEl && fieldListening && activeFieldContext === ctxKey) {
+          statusEl.textContent = `Übernommen: „${formatted}“.`;
+        }
+      }
+    }
+
+    function schedulePauseCommitForContext(ctxKey) {
+      clearPauseTimer();
+      pauseTimerId = setTimeout(() => {
+        commitQueuedFinalForContext(ctxKey);
+      }, PAUSE_COMMIT_MS);
+    }
+
+    function stopFieldVoiceInput(statusMessage = '') {
+      const prevCtx = activeFieldContext;
+      fieldListening = false;
+      activeFieldContext = null;
+
+      if (prevCtx) {
+        commitQueuedFinalForContext(prevCtx);
+      }
+
+      if (fieldRecognition) {
+        try {
+          fieldRecognition.onend = null;
+          fieldRecognition.stop();
+        } catch {}
+        fieldRecognition = null;
+      }
+
+      Object.keys(CONTEXT_CONFIG).forEach((k) => {
+        const btn = document.getElementById(CONTEXT_CONFIG[k].btnId);
+        if (btn) btn.classList.remove('listening');
+      });
+
+      if (prevCtx && statusMessage) {
+        const st = document.getElementById(CONTEXT_CONFIG[prevCtx].statusId);
+        if (st) st.textContent = statusMessage;
+      }
+    }
+
+    function startFieldRecognitionInstance(ctxKey) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const cfg = CONTEXT_CONFIG[ctxKey];
+      const statusEl = document.getElementById(cfg.statusId);
+      const inputEl = document.getElementById(cfg.inputId);
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'de-DE';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onresult = (event) => {
+        let interimPreview = '';
+        let newlyFinalized = '';
+
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const res = event.results[i];
+          const text = (res[0]?.transcript || '').trim();
+          if (!text) continue;
+          if (res.isFinal) {
+            newlyFinalized = `${newlyFinalized} ${text}`.trim();
+          } else {
+            interimPreview = `${interimPreview} ${text}`.trim();
+          }
+        }
+
+        if (newlyFinalized) {
+          if (queuedFinalText) {
+            commitQueuedFinalForContext(ctxKey);
+          }
+          queuedFinalText = newlyFinalized;
+          latestInterimText = '';
+          const { value: previewVal } = applyVoiceWordCorrections(queuedFinalText);
+          if (cfg.commitMode === 'fill') {
+            inputEl.value = previewVal;
+          }
+          statusEl.textContent = `Erkannt: „${previewVal}“ – übernehme nach 1 Sek. Pause…`;
+          schedulePauseCommitForContext(ctxKey);
+        } else if (interimPreview && !queuedFinalText) {
+          latestInterimText = interimPreview;
+          const { value: interimCorrected } = applyVoiceWordCorrections(interimPreview);
+          if (cfg.commitMode === 'fill') {
+            inputEl.value = interimCorrected;
+          }
+          statusEl.textContent = `Höre zu: „${interimCorrected}“…`;
+        }
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') {
+          stopFieldVoiceInput('Mikrofon-Zugriff wurde verweigert oder blockiert.');
+        } else if (event.error === 'no-speech' && fieldListening) {
+          if (queuedFinalText || latestInterimText) commitQueuedFinalForContext(ctxKey);
+        } else if (event.error !== 'aborted') {
+          stopFieldVoiceInput(`Spracheingabe gestoppt (${event.error}).`);
+        }
+      };
+
+      recognition.onend = () => {
+        if (queuedFinalText || latestInterimText) {
+          commitQueuedFinalForContext(ctxKey);
+        }
+        if (fieldListening && activeFieldContext === ctxKey) {
+          try {
+            fieldRecognition = startFieldRecognitionInstance(ctxKey);
+            fieldRecognition.start();
+          } catch {
+            stopFieldVoiceInput('Spracheingabe beendet.');
+          }
+        }
+      };
+
+      return recognition;
+    }
+
+    function toggleFieldVoiceInput(ctxKey) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const cfg = CONTEXT_CONFIG[ctxKey];
+      if (!cfg) return;
+
+      const statusEl = document.getElementById(cfg.statusId);
+      const btn = document.getElementById(cfg.btnId);
+
+      if (!SpeechRecognition) {
+        statusEl.textContent = 'Spracherkennung wird in diesem Browser nicht unterstützt.';
+        return;
+      }
+
+      if (fieldListening && activeFieldContext === ctxKey) {
+        stopFieldVoiceInput('Spracheingabe beendet.');
+        return;
+      }
+
+      stopFieldVoiceInput('');
+      stopCategoryVoiceInput('');
+
+      activeFieldContext = ctxKey;
+      fieldListening = true;
+      queuedFinalText = '';
+      latestInterimText = '';
+      btn.classList.add('listening');
+      statusEl.textContent = 'Mikrofon aktiv – nach 1 Sek. Pause wird übernommen.';
+
+      try {
+        fieldRecognition = startFieldRecognitionInstance(ctxKey);
+        fieldRecognition.start();
+      } catch {
+        stopFieldVoiceInput('Spracheingabe konnte nicht gestartet werden.');
+      }
+    }
+
+    /* --- Spracheingabe für Kategorie im Feedback-Modal --- */
+    let activeRecognition = null;
+
+    function mapSpokenTextToCategory(transcript) {
+      const spoken = transcript.toLowerCase().trim();
+      if (spoken.includes('allerg') || spoken.includes('intoleranz') || spoken.includes('laktose') || spoken.includes('gluten')) {
+        return 'Fehlende Allergie / Intoleranz';
+      }
+      if (spoken.includes('zutat') || spoken.includes('rezept') || spoken.includes('gericht') || spoken.includes('wunsch')) {
+        return 'Fehlende Zutat / Rezept-Wunsch';
+      }
+      if (spoken.includes('feature') || spoken.includes('funktion') || spoken.includes('neu') || spoken.includes('idee')) {
+        return 'Neues Feature';
+      }
+      if (spoken.includes('fehler') || spoken.includes('bug') || spoken.includes('problem')) {
+        return 'Fehler / Bug';
+      }
+      return null;
+    }
+
+    function stopCategoryVoiceInput(statusMessage = '') {
+      const btn = document.getElementById('category-mic-btn');
+      const statusEl = document.getElementById('category-voice-status');
+
+      if (activeRecognition) {
+        try {
+          activeRecognition.stop();
+        } catch {}
+        activeRecognition = null;
+      }
+
+      btn.classList.remove('listening');
+      statusEl.textContent = statusMessage;
+    }
+
+    function toggleCategoryVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById('category-voice-status');
+      const btn = document.getElementById('category-mic-btn');
+      const selectEl = document.getElementById('fb-category');
+
+      if (!SpeechRecognition) {
+        statusEl.textContent = 'Spracherkennung wird in diesem Browser nicht unterstützt.';
+        return;
+      }
+
+      if (activeRecognition) {
+        stopCategoryVoiceInput('Spracheingabe beendet.');
+        return;
+      }
+
+      stopFieldVoiceInput('');
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'de-DE';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      activeRecognition = recognition;
+      btn.classList.add('listening');
+      statusEl.textContent = 'Höre zu…';
+
+      recognition.onresult = (event) => {
+        const transcript = event.results?.[0]?.[0]?.transcript || '';
+        const matchedCategory = mapSpokenTextToCategory(transcript);
+        if (matchedCategory) {
+          selectEl.value = matchedCategory;
+          stopCategoryVoiceInput(`Erkannt: „${transcript}“ → ${matchedCategory}`);
+        } else {
+          stopCategoryVoiceInput(`Gehört: „${transcript}“`);
+        }
+      };
+
+      recognition.onerror = () => {
+        stopCategoryVoiceInput('Spracherkennung nicht möglich.');
+      };
+
+      recognition.onend = () => {
+        activeRecognition = null;
+        btn.classList.remove('listening');
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        stopCategoryVoiceInput('Spracheingabe konnte nicht gestartet werden.');
+      }
+    }
+
+    /* --- Feedback & Admin-Bereich --- */
+    function openFeedbackModal() {
+      stopFieldVoiceInput('');
+      document.getElementById('feedback-modal').style.display = 'flex';
+      document.getElementById('admin-code-box').style.display = 'none';
+      document.getElementById('admin-feedback-panel').style.display = 'none';
+      document.getElementById('admin-code-input').value = '';
+      document.getElementById('category-voice-status').textContent = '';
+    }
+
+    function closeFeedbackModal() {
+      stopCategoryVoiceInput('');
+      document.getElementById('feedback-modal').style.display = 'none';
+    }
+
+    function toggleAdminCodeBox() {
+      const box = document.getElementById('admin-code-box');
+      const panel = document.getElementById('admin-feedback-panel');
+      const input = document.getElementById('admin-code-input');
+      const isAnyOpen = box.style.display !== 'none' || panel.style.display !== 'none';
+
+      if (isAnyOpen) {
+        box.style.display = 'none';
+        panel.style.display = 'none';
+        input.value = '';
+      } else {
+        box.style.display = 'flex';
+        panel.style.display = 'none';
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function saveFeedbackEntry() {
+      const category = document.getElementById('fb-category').value;
+      const text = document.getElementById('fb-text').value.trim();
+      if (!text) {
+        alert('Bitte gib kurz eine Nachricht ein.');
+        return;
+      }
+
+      state.feedback.unshift({
+        id: 'fb_' + Date.now(),
+        date: new Date().toLocaleString('de-AT'),
+        category,
+        text
+      });
+
+      saveData(STORAGE_KEYS.feedback, state.feedback);
+      document.getElementById('fb-text').value = '';
+      alert('Danke! Dein Feedback wurde gespeichert.');
+      closeFeedbackModal();
+    }
+
+    function unlockAdminFeedback() {
+      const code = document.getElementById('admin-code-input').value.trim();
+      if (code !== ADMIN_CODE) {
+        alert('Falscher Admin-Code.');
+        return;
+      }
+
+      document.getElementById('admin-code-box').style.display = 'none';
+      document.getElementById('admin-feedback-panel').style.display = 'block';
+      renderAdminFeedback();
+    }
+
+    function renderAdminFeedback() {
+      const container = document.getElementById('admin-feedback-list');
+      if (state.feedback.length === 0) {
+        container.innerHTML = '<p class="muted">Kein Feedback vorhanden.</p>';
+        return;
+      }
+
+      container.innerHTML = state.feedback
+        .map(
+          (item) => `
+          <div class="feedback-entry">
+            <strong>[${escapeHtml(item.category)}]</strong> <small>${escapeHtml(item.date)}</small>
+            <p>${escapeHtml(item.text)}</p>
+            <button type="button" class="secondary" onclick="deleteSingleFeedback('${item.id}')">Eintrag löschen</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function deleteSingleFeedback(id) {
+      state.feedback = state.feedback.filter((f) => f.id !== id);
+      saveData(STORAGE_KEYS.feedback, state.feedback);
+      renderAdminFeedback();
+    }
+
+    function clearAllFeedback() {
+      if (!confirm('Wirklich alle Feedback-Einträge löschen?')) return;
+      state.feedback = [];
+      saveData(STORAGE_KEYS.feedback, state.feedback);
+      renderAdminFeedback();
+    }
+
+    function copyFeedbackJson() {
+      const jsonStr = JSON.stringify(state.feedback, null, 2);
+      navigator.clipboard?.writeText(jsonStr);
+      alert('Feedback als JSON kopiert.');
+    }
+
+    window.addEventListener('beforeunload', () => {
+      stopLiveCameraStream();
+    });
+
+    /* --- Initiales Rendern & Online-Abgleich --- */
+    renderShopping();
+    renderAllergies();
+    renderRecipes();
+    renderCookableRecipes();
+    syncPendingOnlineData();
+    const savedPage = localStorage.getItem(STORAGE_KEYS.activePage);
+    switchCategoryPage(CATEGORY_PAGES.includes(savedPage) ? savedPage : 'shopping');
+  </script>
+</body>
+</html>
